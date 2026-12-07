@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Students</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <style>
+
+        /* =========================================
+           STUDENTS PAGE
+           ========================================= */
+
+        .students-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .students-page-header h1 {
+            font-size: 28px;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .students-page-header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+
+        /* Search */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            padding: 0 12px;
+
+            width: 280px;
+
+            height: 42px;
+        }
+
+        .search-box span {
+            color: #9ca3af;
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+
+            width: 100%;
+
+            font-size: 13px;
+
+            color: #374151;
+        }
+
+
+        /* Student Card */
+
+        .students-page-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 22px;
+        }
+
+
+        /* Table */
+
+        .students-table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        .students-table thead {
+            background: #f8fafc;
+        }
+
+        .students-table th {
+            text-align: left;
+
+            padding: 13px;
+
+            font-size: 11px;
+
+            color: #6b7280;
+
+            font-weight: 600;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .students-table td {
+            padding: 15px 13px;
+
+            font-size: 13px;
+
+            color: #374151;
+
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .students-table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+
+        /* Student ID */
+
+        .student-id {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+
+        /* Department */
+
+        .department {
+            color: #4b5563;
+        }
+
+
+        /* Semester */
+
+        .semester {
+            color: #4b5563;
+        }
+
+
+        /* CGPA */
+
+        .cgpa {
+            font-weight: 600;
+            color: #111827;
+        }
+
+
+        /* Percentage */
+
+        .percentage {
+            font-weight: 600;
+            color: #111827;
+        }
+
+
+        /* View Button */
+
+        .student-view-btn {
+            display: inline-block;
+
+            width: auto;
+
+            padding: 7px 14px;
+
+            border-radius: 6px;
+
+            border: 1px solid #dbeafe;
+
+            background: white;
+
+            color: #2563eb;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            text-decoration: none;
+        }
+
+        .student-view-btn:hover {
+            background: #eff6ff;
+        }
+
+
+        /* No Results */
+
+        .no-results {
+            text-align: center;
+
+            padding: 35px;
+
+            color: #6b7280;
+
+            display: none;
+        }
+
+
+        /* Student Count */
+
+        .student-count {
+            margin-bottom: 15px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+
+            .students-page-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .students-table {
+                min-width: 800px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =========================================
+         SIDEBAR
+         ========================================= -->
+
+    <aside class="sidebar">
+
+
+        <!-- Brand -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+
+                <h2>
+                    EduGuard 360
+                </h2>
+
+                <span>
+                    Academic Risk System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+
+            <!-- Dashboard -->
+
+            <a href="/dashboard"
+               class="nav-item">
+
+                <span>
+                    ▣
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <!-- Upload Data -->
+
+            <a href="upload-data"
+               class="nav-item">
+
+                <span>
+                    ↥
+                </span>
+
+                Upload Data
+
+            </a>
+
+
+            <!-- Students -->
+
+            <a href="/students"
+               class="nav-item active">
+
+                <span>
+                    ♙
+                </span>
+
+                Students
+
+            </a>
+
+
+            <!-- Risk Analysis -->
+
+            <a href="risk-analysis"
+               class="nav-item">
+
+                <span>
+                    ◉
+                </span>
+
+                Risk Analysis
+
+            </a>
+
+
+            <!-- Interventions -->
+
+            <a href="interventions"
+               class="nav-item">
+
+                <span>
+                    ✚
+                </span>
+
+                Interventions
+
+            </a>
+
+
+            <!-- Progress Monitoring -->
+
+            <a href="/progress-monitoring"
+               class="nav-item">
+
+                <span>
+                    ↗
+                </span>
+
+                Progress Monitoring
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- Logout -->
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout"
+               class="nav-item logout">
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- Top Bar -->
+
+        <header class="topbar">
+
+
+            <div>
+
+                <h1>
+                    Students
+                </h1>
+
+                <p>
+                    View and search student academic information.
+                </p>
+
+            </div>
+
+
+            <div class="faculty-info">
+
+
+                <div class="notification">
+                    🔔
+                </div>
+
+
+                <div class="faculty-avatar">
+                    A
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Faculty
+                    </strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- Page Header -->
+
+        <section class="students-page-header">
+
+
+            <div>
+
+                <h1>
+                    Student Records
+                </h1>
+
+                <p>
+                    View student academic information stored in the system.
+                </p>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <span>
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search Student ID or Name..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- Student Table -->
+
+        <section class="students-page-card">
+
+
+            <div class="student-count">
+
+                Total Students:
+
+                <strong id="studentCount">
+                    {{ students|length }}
+                </strong>
+
+            </div>
+
+
+            <div class="table-container">
+
+
+                <table class="students-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Department
+                            </th>
+
+                            <th>
+                                Semester
+                            </th>
+
+                            <th>
+                                Previous Percentage
+                            </th>
+
+                            <th>
+                                Previous CGPA
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentTableBody">
+
+
+                        {% for student in students %}
+
+                        <tr class="student-row">
+
+
+                            <!-- Student ID -->
+
+                            <td>
+
+                                <span class="student-id">
+
+                                    {{ student.student_id }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Name -->
+
+                            <td>
+
+                                {{ student.name }}
+
+                            </td>
+
+
+                            <!-- Department -->
+
+                            <td>
+
+                                <span class="department">
+
+                                    {{ student.department }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Semester -->
+
+                            <td>
+
+                                <span class="semester">
+
+                                    {{ student.semester }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Previous Percentage -->
+
+                            <td>
+
+                                <span class="percentage">
+
+                                    {{ student.previous_semester_percentage }}%
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Previous CGPA -->
+
+                            <td>
+
+                                <span class="cgpa">
+
+                                    {{ student.previous_semester_cgpa }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- View -->
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('student_profile', student_id=student.student_id) }}"
+                                    class="student-view-btn">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+                <!-- No Results -->
+
+                <div id="noResults"
+                     class="no-results">
+
+                    No students found.
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================
+     SEARCH JAVASCRIPT
+     ========================================= -->
+
+<script>
+
+
+    const searchInput =
+        document.getElementById("studentSearch");
+
+
+    const rows =
+        document.querySelectorAll(".student-row");
+
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    const studentCount =
+        document.getElementById("studentCount");
+
+
+    searchInput.addEventListener("input", function () {
+
+
+        const searchValue =
+            this.value
+                .toLowerCase()
+                .trim();
+
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function (row) {
+
+
+            const rowText =
+                row.textContent.toLowerCase();
+
+
+            if (rowText.includes(searchValue)) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            }
+
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        studentCount.textContent =
+            visibleCount;
+
+
+        if (visibleCount === 0) {
+
+            noResults.style.display = "block";
+
+        }
+
+        else {
+
+            noResults.style.display = "none";
+
+        }
+
+
+    });
+
+
+</script>
+
+
+</body>
+
+</html>

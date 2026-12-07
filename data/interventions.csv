@@ -1,0 +1,119 @@
+student_id,intervention_date,risk_area,intervention_type,notes,faculty,status
+S0005,2026-09-16,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0007,2026-09-18,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0009,2026-09-17,Combined,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0017,2026-09-22,Assignment,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0020,2026-11-21,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0022,2026-10-24,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0028,2026-11-19,Engagement,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0030,2026-11-18,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0034,2026-11-26,Performance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0035,2026-11-07,Assignment,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0043,2026-09-25,Assignment,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0046,2026-09-21,Combined,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0049,2026-10-01,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0061,2026-09-09,Combined,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0067,2026-11-14,Performance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0074,2026-10-05,Performance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0075,2026-10-18,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0081,2026-09-29,Performance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0082,2026-10-02,Engagement,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0085,2026-10-08,Combined,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0087,2026-11-09,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0092,2026-10-02,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0094,2026-10-18,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0099,2026-11-17,Engagement,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0104,2026-09-15,Assignment,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0117,2026-11-21,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0120,2026-10-07,Performance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0122,2026-09-29,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0129,2026-11-17,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0132,2026-10-17,Assignment,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0134,2026-10-12,Attendance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0135,2026-11-25,Engagement,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0140,2026-10-12,Attendance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0144,2026-10-02,Engagement,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0149,2026-10-24,Assignment,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0150,2026-10-10,Performance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0151,2026-11-20,Assignment,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0155,2026-11-16,Assignment,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0157,2026-09-15,Combined,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0165,2026-10-13,Combined,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0166,2026-10-17,Performance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0172,2026-11-23,Assignment,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0173,2026-11-26,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0182,2026-09-19,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0191,2026-09-09,Engagement,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0192,2026-09-21,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0194,2026-11-18,Assignment,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0197,2026-11-07,Attendance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0198,2026-11-21,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0200,2026-10-13,Attendance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0209,2026-09-24,Engagement,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0212,2026-11-04,Performance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0222,2026-11-06,Attendance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0223,2026-10-09,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0228,2026-10-18,Combined,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0231,2026-09-28,Combined,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0237,2026-10-08,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0239,2026-11-03,Engagement,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0242,2026-11-22,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0243,2026-10-06,Performance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0244,2026-10-28,Performance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0246,2026-10-25,Combined,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0258,2026-10-01,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0263,2026-11-11,Attendance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0265,2026-09-26,Engagement,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0267,2026-09-20,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0270,2026-10-20,Engagement,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0271,2026-11-27,Combined,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0277,2026-11-03,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0281,2026-11-13,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0282,2026-11-03,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0293,2026-10-05,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0295,2026-11-26,Combined,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0296,2026-09-11,Assignment,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0304,2026-10-03,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0313,2026-10-15,Engagement,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0314,2026-10-11,Engagement,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0320,2026-10-03,Combined,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0322,2026-09-26,Assignment,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0325,2026-09-16,Assignment,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0329,2026-09-12,Performance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0332,2026-09-14,Attendance,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0333,2026-11-05,Combined,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0338,2026-11-24,Assignment,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0342,2026-10-05,Engagement,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0349,2026-11-08,Performance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0350,2026-09-19,Assignment,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0352,2026-10-31,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0354,2026-09-27,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0355,2026-11-18,Attendance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0364,2026-10-30,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0368,2026-10-15,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0374,2026-11-26,Combined,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0379,2026-10-09,Attendance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0386,2026-09-27,Attendance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0393,2026-09-27,Engagement,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0395,2026-09-13,Attendance,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0397,2026-11-16,Assignment,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0401,2026-11-24,Performance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0406,2026-11-22,Assignment,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0408,2026-11-25,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0411,2026-10-16,Assignment,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0414,2026-10-09,Performance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0422,2026-09-16,Engagement,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0433,2026-11-08,Engagement,Parent Meeting,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0438,2026-09-30,Combined,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0441,2026-09-20,Performance,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0447,2026-09-15,Engagement,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0448,2026-10-31,Combined,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,In Progress
+S0451,2026-11-12,Combined,Academic Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0459,2026-10-17,Combined,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0464,2026-09-15,Performance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0471,2026-10-07,Assignment,Attendance Counseling,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0474,2026-10-08,Assignment,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0478,2026-10-06,Engagement,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0479,2026-10-09,Assignment,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Completed
+S0480,2026-10-21,Attendance,Extra Assignment,Faculty intervention recorded for student support.,Faculty Mentor,Planned
+S0491,2026-10-29,Attendance,Faculty Mentoring,Faculty intervention recorded for student support.,Faculty Mentor,Planned

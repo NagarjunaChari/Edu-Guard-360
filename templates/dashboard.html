@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+                <h2>EduGuard 360</h2>
+                <span>Academic Risk System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <!-- Dashboard -->
+            <a href="/dashboard" class="nav-item active">
+                <span>▣</span>
+                Dashboard
+            </a>
+
+
+            <!-- Upload Data -->
+            <a href="/upload-data" class="nav-item">
+                <span>↥</span>
+                Upload Data
+            </a>
+
+
+            <!-- Students -->
+            <a href="/students" class="nav-item">
+                <span>♙</span>
+                Students
+            </a>
+
+
+            <!-- Risk Analysis -->
+            <a href="{{ url_for('risk_analysis') }}" class="nav-item">
+                <span>◉</span>
+                Risk Analysis
+            </a>
+
+
+            <!-- Interventions -->
+            <a href="{{ url_for('interventions') }}" class="nav-item">
+                <span>✚</span>
+                Interventions
+            </a>
+
+
+            <!-- Progress Monitoring -->
+            <a href="/progress-monitoring" class="nav-item">
+                <span>↗</span>
+                Progress Monitoring
+            </a>
+
+        </nav>
+
+
+        <!-- Logout -->
+        <div class="sidebar-bottom">
+
+            <a href="/logout" class="nav-item logout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Monitor student academic performance and risk.
+                </p>
+
+            </div>
+
+
+            <div class="faculty-info">
+
+                <div class="notification">
+                    🔔
+                </div>
+
+                <div class="faculty-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>Faculty</strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <h2>
+                Welcome back, Faculty 👋
+            </h2>
+
+            <p>
+                Here's an overview of student academic risk and performance.
+            </p>
+
+        </section>
+
+
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+
+
+            <!-- Total Students -->
+            <div class="stat-card">
+
+                <div class="stat-icon students-icon">
+                    👨‍🎓
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Students
+                    </p>
+
+                    <h2>
+                        {{ total_students }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Low Risk -->
+            <div class="stat-card">
+
+                <div class="stat-icon low-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <p>
+                        Low Risk
+                    </p>
+
+                    <h2>
+                        {{ low_risk }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Medium Risk -->
+            <div class="stat-card">
+
+                <div class="stat-icon medium-icon">
+                    !
+                </div>
+
+                <div>
+
+                    <p>
+                        Medium Risk
+                    </p>
+
+                    <h2>
+                        {{ medium_risk }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- High Risk -->
+            <div class="stat-card">
+
+                <div class="stat-icon high-icon">
+                    ⚠
+                </div>
+
+                <div>
+
+                    <p>
+                        High Risk
+                    </p>
+
+                    <h2>
+                        {{ high_risk }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Charts -->
+        <section class="dashboard-grid">
+
+
+            <!-- Risk Distribution -->
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Risk Distribution
+                        </h3>
+
+                        <p>
+                            Current student risk levels
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="chart-placeholder">
+
+
+                    <!-- Dynamic Donut Chart -->
+                    <div class="donut-chart"
+                         data-low="{{ low_risk }}"
+                         data-medium="{{ medium_risk }}"
+                         data-high="{{ high_risk }}">
+
+
+                        <div class="donut-center">
+
+                            <strong>
+                                {{ total_students }}
+                            </strong>
+
+                            <span>
+                                Students
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- Donut Legend -->
+                    <div class="chart-legend">
+
+
+                        <div>
+
+                            <span class="legend-dot low-dot"></span>
+
+                            Low
+
+                            <strong>
+                                {{ low_risk }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <span class="legend-dot medium-dot"></span>
+
+                            Medium
+
+                            <strong>
+                                {{ medium_risk }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <span class="legend-dot high-dot"></span>
+
+                            High
+
+                            <strong>
+                                {{ high_risk }}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Risk Areas -->
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Risk Areas
+                        </h3>
+
+                        <p>
+                            Primary areas requiring attention
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="risk-area-list">
+
+
+                    <!-- Performance -->
+                    <div class="risk-area">
+
+                        <div class="risk-area-info">
+
+                            <span>
+                                Performance
+                            </span>
+
+                            <strong>
+                                {{ performance_count }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-bar">
+
+                            <div class="progress performance-progress"></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Engagement -->
+                    <div class="risk-area">
+
+                        <div class="risk-area-info">
+
+                            <span>
+                                Engagement
+                            </span>
+
+                            <strong>
+                                {{ engagement_count }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-bar">
+
+                            <div class="progress engagement-progress"></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Assignment -->
+                    <div class="risk-area">
+
+                        <div class="risk-area-info">
+
+                            <span>
+                                Assignment
+                            </span>
+
+                            <strong>
+                                {{ assignment_count }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-bar">
+
+                            <div class="progress assignment-progress"></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Attendance -->
+                    <div class="risk-area">
+
+                        <div class="risk-area-info">
+
+                            <span>
+                                Attendance
+                            </span>
+
+                            <strong>
+                                {{ attendance_count }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-bar">
+
+                            <div class="progress attendance-progress"></div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- High Risk Students -->
+        <section class="dashboard-card students-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        High-Risk Students
+                    </h3>
+
+                    <p>
+                        Students requiring immediate attention
+                    </p>
+
+                </div>
+
+
+                <button class="view-all-btn">
+                    View All
+                </button>
+
+            </div>
+
+
+
+            <div class="table-container">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                            <th>
+                                Risk Level
+                            </th>
+
+                            <th>
+                                Risk Area
+                            </th>
+
+                            <th>
+                                Primary Factor
+                            </th>
+
+                            <th>
+                                Priority
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        {% for student in high_risk_students %}
+
+                        <tr>
+
+
+                            <!-- Student ID -->
+                            <td>
+                                {{ student.student_id }}
+                            </td>
+
+
+                            <!-- Risk Level -->
+                            <td>
+
+                                <span class="badge high-badge">
+
+                                    {{ student.risk_level }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Risk Area -->
+                            <td>
+                                {{ student.primary_risk_area }}
+                            </td>
+
+
+                            <!-- Primary Factor -->
+                            <td>
+                                {{ student.primary_factor }}
+                            </td>
+
+
+                            <!-- Priority -->
+                            <td>
+
+                                <span class="priority immediate">
+
+                                    {{ student.support_priority }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Action -->
+                            <td>
+
+                                <a
+                                   href="{{url_for('student_profile',student_id=student.student_id)}}"
+                                   class="action-btn"
+                                >
+                                  View
+                                </a>
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================
+     DYNAMIC RISK DISTRIBUTION
+     ========================================= -->
+
+<script>
+
+    const donut = document.querySelector(".donut-chart");
+
+
+    if (donut) {
+
+        const low =
+            Number(donut.dataset.low) || 0;
+
+        const medium =
+            Number(donut.dataset.medium) || 0;
+
+        const high =
+            Number(donut.dataset.high) || 0;
+
+
+        const total =
+            low + medium + high;
+
+
+        if (total > 0) {
+
+            const lowDegrees =
+                (low / total) * 360;
+
+
+            const mediumDegrees =
+                ((low + medium) / total) * 360;
+
+
+            donut.style.background =
+                "conic-gradient(" +
+
+                "#059669 0deg " +
+                lowDegrees +
+                "deg, " +
+
+                "#d97706 " +
+                lowDegrees +
+                "deg " +
+                mediumDegrees +
+                "deg, " +
+
+                "#dc2626 " +
+                mediumDegrees +
+                "deg 360deg" +
+
+                ")";
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

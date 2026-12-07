@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Progress Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .page-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .page-card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .page-card-subtitle {
+            margin: 0 0 20px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .summary-value {
+            font-size: 25px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .progress-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .progress-table th {
+            text-align: left;
+            padding: 12px;
+            background: #f8fafc;
+            font-size: 11px;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .progress-table td {
+            padding: 13px 12px;
+            font-size: 12px;
+            color: #374151;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .risk-high {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .risk-medium {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .risk-low {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .progress-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .progress-improved {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .progress-stable {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .progress-declined {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .progress-review {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1000px) {
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+
+    <!-- =========================================
+         SIDEBAR
+         ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+
+                <h2>EduGuard 360</h2>
+
+                <span>
+                    Academic Risk System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <a href="/dashboard"
+               class="nav-item">
+
+                <span>▣</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/upload-data"
+               class="nav-item">
+
+                <span>↥</span>
+
+                Upload Data
+
+            </a>
+
+
+            <a href="/students"
+               class="nav-item">
+
+                <span>♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="/risk-analysis"
+               class="nav-item">
+
+                <span>◉</span>
+
+                Risk Analysis
+
+            </a>
+
+
+            <a href="/interventions"
+               class="nav-item">
+
+                <span>✚</span>
+
+                Interventions
+
+            </a>
+
+
+            <a href="/progress-monitoring"
+               class="nav-item active">
+
+                <span>↗</span>
+
+                Progress Monitoring
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout"
+               class="nav-item logout">
+
+                <span>↪</span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Progress Monitoring
+                </h1>
+
+                <p>
+                    Monitor student progress after faculty intervention.
+                </p>
+
+            </div>
+
+
+            <div class="faculty-info">
+
+                <div class="notification">
+                    🔔
+                </div>
+
+                <div class="faculty-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>
+                        Faculty
+                    </strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             SUMMARY
+             ========================================= -->
+
+        <section class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <div class="summary-label">
+                    Students Monitored
+                </div>
+
+                <div class="summary-value">
+                    {{ total_monitored }}
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-label">
+                    Improved
+                </div>
+
+                <div class="summary-value">
+                    {{ improved_count }}
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-label">
+                    Stable
+                </div>
+
+                <div class="summary-value">
+                    {{ stable_count }}
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-label">
+                    Needs Attention
+                </div>
+
+                <div class="summary-value">
+                    {{ attention_count }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             PROGRESS TABLE
+             ========================================= -->
+
+        <div class="page-card">
+
+            <h3>
+                Student Progress
+            </h3>
+
+            <p class="page-card-subtitle">
+                Comparison of student indicators following recorded interventions.
+            </p>
+
+
+            <div class="table-container">
+
+                <table class="progress-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student
+                            </th>
+
+                            <th>
+                                Risk Level
+                            </th>
+
+                            <th>
+                                Risk Area
+                            </th>
+
+                            <th>
+                                Intervention
+                            </th>
+
+                            <th>
+                                Performance Change
+                            </th>
+
+                            <th>
+                                Attendance
+                            </th>
+
+                            <th>
+                                Assignment
+                            </th>
+
+                            <th>
+                                Overall Progress
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for student in progress_students %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ student.student_id }}
+                                </strong>
+                                <br>
+                                {{ student.name }}
+                            </td>
+
+
+                            <td>
+
+                                {% if student.risk_level == "High" %}
+
+                                    <span class="risk-badge risk-high">
+                                        High
+                                    </span>
+
+                                {% elif student.risk_level == "Medium" %}
+
+                                    <span class="risk-badge risk-medium">
+                                        Medium
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="risk-badge risk-low">
+                                        Low
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                {{ student.primary_risk_area }}
+                            </td>
+
+
+                            <td>
+                                {{ student.intervention_type or "-" }}
+                            </td>
+
+
+                            <td>
+
+                                {% if student.performance_change is not none %}
+
+                                    {% if student.performance_change > 0 %}
+
+                                        +{{ "%.2f"|format(student.performance_change) }}%
+
+                                    {% elif student.performance_change < 0 %}
+
+                                        {{ "%.2f"|format(student.performance_change) }}%
+
+                                    {% else %}
+
+                                        0.00%
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                {{ student.attendance_status or "-" }}
+                            </td>
+
+
+                            <td>
+                                {{ student.assignment_status or "-" }}
+                            </td>
+
+
+                            <td>
+
+                                {% if student.overall_progress == "Improved" %}
+
+                                    <span class="progress-badge progress-improved">
+                                        Improved
+                                    </span>
+
+                                {% elif student.overall_progress == "Stable" %}
+
+                                    <span class="progress-badge progress-stable">
+                                        Stable
+                                    </span>
+
+                                {% elif student.overall_progress == "Needs Attention" %}
+
+                                    <span class="progress-badge progress-declined">
+                                        Needs Attention
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="progress-badge progress-review">
+                                        Review
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('student_profile', student_id=student.student_id) }}"
+                                    class="view-btn"
+                                >
+                                    View
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+
+                    {% if not progress_students %}
+
+                        <tr>
+
+                            <td colspan="9"
+                                style="text-align:center; padding:30px; color:#6b7280;">
+
+                                No progress monitoring records available yet.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

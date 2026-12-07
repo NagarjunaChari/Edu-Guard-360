@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Interventions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================================
+           INTERVENTIONS PAGE
+        ========================================= */
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           SUMMARY CARDS
+        ========================================= */
+
+        .intervention-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .summary-card .number {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .summary-high {
+            border-left: 4px solid #ef4444;
+        }
+
+        .summary-high .number {
+            color: #dc2626;
+        }
+
+        .summary-medium {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .summary-medium .number {
+            color: #d97706;
+        }
+
+        .summary-total {
+            border-left: 4px solid #2563eb;
+        }
+
+        .summary-total .number {
+            color: #1f2937;
+        }
+
+
+        /* =========================================
+           FACULTY INFORMATION
+        ========================================= */
+
+        .faculty-info {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #2563eb;
+            border-radius: 10px;
+            padding: 17px 20px;
+            margin-bottom: 24px;
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .faculty-info strong {
+            color: #1f2937;
+        }
+
+
+        /* =========================================
+           TABLE CONTAINER
+        ========================================= */
+
+        .intervention-table-container {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            overflow-x: auto;
+        }
+
+        .intervention-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .intervention-table th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #f8fafc;
+            color: #4b5563;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .intervention-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eef0f3;
+            font-size: 13px;
+            color: #374151;
+            vertical-align: middle;
+        }
+
+        .intervention-table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .intervention-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        /* =========================================
+           RISK BADGES
+        ========================================= */
+
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .risk-high {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .risk-medium {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+
+        /* =========================================
+           PRIORITY
+        ========================================= */
+
+        .priority-high {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .priority-medium {
+            color: #d97706;
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           VIEW BUTTON
+        ========================================= */
+
+        .intervention-view-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .intervention-view-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================================
+           EMPTY STATE
+        ========================================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            color: #6b7280;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1000px) {
+
+            .intervention-summary {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .intervention-table-container {
+                padding: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+
+                <h2>
+                    EduGuard 360
+                </h2>
+
+                <span>
+                    Academic Risk System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <a href="/dashboard"
+               class="nav-item">
+
+                <span>▣</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/upload-data"
+               class="nav-item">
+
+                <span>↥</span>
+
+                Upload Data
+
+            </a>
+
+
+            <a href="/students"
+               class="nav-item">
+
+                <span>♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="/risk-analysis"
+               class="nav-item">
+
+                <span>◉</span>
+
+                Risk Analysis
+
+            </a>
+
+
+            <a href="/interventions"
+               class="nav-item active">
+
+                <span>✚</span>
+
+                Interventions
+
+            </a>
+
+
+            <a href="/progress-monitoring"
+               class="nav-item">
+
+                <span>↗</span>
+
+                Progress Monitoring
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout"
+               class="nav-item logout">
+
+                <span>↪</span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                Interventions
+            </h1>
+
+            <p>
+                Faculty review and intervention management
+            </p>
+
+        </div>
+
+
+        <!-- =========================================
+             CALCULATE SUMMARY COUNTS
+        ========================================= -->
+
+        {% set high_count =
+            intervention_students
+            | selectattr("risk_level", "equalto", "High")
+            | list
+            | length
+        %}
+
+
+        {% set medium_count =
+            intervention_students
+            | selectattr("risk_level", "equalto", "Medium")
+            | list
+            | length
+        %}
+
+
+        <!-- =========================================
+             SUMMARY CARDS
+        ========================================= -->
+
+        <div class="intervention-summary">
+
+
+            <!-- HIGH RISK -->
+
+            <div class="summary-card summary-high">
+
+                <h3>
+                    High Risk Students
+                </h3>
+
+                <div class="number">
+
+                    {{ high_count }}
+
+                </div>
+
+            </div>
+
+
+            <!-- MEDIUM RISK -->
+
+            <div class="summary-card summary-medium">
+
+                <h3>
+                    Medium Risk Students
+                </h3>
+
+                <div class="number">
+
+                    {{ medium_count }}
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="summary-card summary-total">
+
+                <h3>
+                    Students Requiring Review
+                </h3>
+
+                <div class="number">
+
+                    {{ intervention_students | length }}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             FACULTY DECISION SUPPORT
+        ========================================= -->
+
+        <div class="faculty-info">
+
+            <strong>
+                Faculty Decision Support:
+            </strong>
+
+            Review the student's risk level and SHAP-based
+            factors before selecting an appropriate intervention.
+            The AI provides supporting information; the final
+            intervention decision is made by the faculty member.
+
+        </div>
+
+
+        <!-- =========================================
+             STUDENT TABLE
+        ========================================= -->
+
+        <div class="intervention-table-container">
+
+
+            {% if intervention_students %}
+
+
+            <table class="intervention-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Student ID
+                        </th>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Department
+                        </th>
+
+                        <th>
+                            Risk Level
+                        </th>
+
+                        <th>
+                            Risk Area
+                        </th>
+
+                        <th>
+                            Primary SHAP Factor
+                        </th>
+
+                        <th>
+                            Confidence
+                        </th>
+
+                        <th>
+                            Priority
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for student in intervention_students %}
+
+
+                    <tr>
+
+
+                        <!-- STUDENT ID -->
+
+                        <td>
+
+                            <strong>
+                                {{ student.student_id }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- NAME -->
+
+                        <td>
+
+                            {{ student.name }}
+
+                        </td>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <td>
+
+                            {{ student.department }}
+
+                        </td>
+
+
+                        <!-- RISK LEVEL -->
+
+                        <td>
+
+
+                            {% if student.risk_level == "High" %}
+
+                                <span class="risk-badge risk-high">
+                                    High
+                                </span>
+
+                            {% else %}
+
+                                <span class="risk-badge risk-medium">
+                                    Medium
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- RISK AREA -->
+
+                        <td>
+
+                            {{ student.primary_risk_area }}
+
+                        </td>
+
+
+                        <!-- SHAP FACTOR -->
+
+                        <td>
+
+                            {{ student.primary_factor }}
+
+                        </td>
+
+
+                        <!-- CONFIDENCE -->
+
+                        <td>
+
+                            {{ "%.1f"|format(
+                                student.risk_probability * 100
+                            ) }}%
+
+                        </td>
+
+
+                        <!-- PRIORITY -->
+
+                        <td>
+
+
+                            {% if student.support_priority == "Immediate" %}
+
+                                <span class="priority-high">
+                                    Immediate
+                                </span>
+
+                            {% else %}
+
+                                <span class="priority-medium">
+                                    Review
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'student_profile',
+                                    student_id=student.student_id
+                                ) }}"
+                                class="intervention-view-btn">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <h3>
+                    No students require intervention review
+                </h3>
+
+                <p>
+                    There are currently no Medium or High-risk
+                    students in the prediction data.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

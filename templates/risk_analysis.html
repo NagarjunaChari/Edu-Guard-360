@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Risk Analysis - EduGuard 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =====================================================
+           RISK ANALYSIS PAGE
+           Dashboard-matched layout
+        ===================================================== */
+
+        .risk-page {
+            min-height: 100vh;
+            background: #f5f7fb;
+        }
+
+        .risk-main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px 35px;
+        }
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .risk-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .risk-title h1 {
+            font-size: 28px;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .risk-title p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .risk-faculty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .risk-notification {
+            width: 38px;
+            height: 38px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            font-size: 17px;
+        }
+
+        .risk-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .risk-faculty-text strong {
+            display: block;
+            color: #111827;
+            font-size: 15px;
+        }
+
+        .risk-faculty-text small {
+            display: block;
+            color: #6b7280;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* =====================================================
+           SUMMARY CARDS
+        ===================================================== */
+
+        .risk-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .risk-summary-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 115px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .risk-summary-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+        }
+
+        .risk-summary-card.low::before {
+            background: #059669;
+        }
+
+        .risk-summary-card.medium::before {
+            background: #d97706;
+        }
+
+        .risk-summary-card.high::before {
+            background: #dc2626;
+        }
+
+        .risk-summary-label {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .risk-summary-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .risk-summary-card.low .risk-summary-value {
+            color: #059669;
+        }
+
+        .risk-summary-card.medium .risk-summary-value {
+            color: #d97706;
+        }
+
+        .risk-summary-card.high .risk-summary-value {
+            color: #dc2626;
+        }
+
+        /* =====================================================
+           FILTER CARD
+        ===================================================== */
+
+        .risk-filter-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .risk-filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .risk-filter-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 7px;
+        }
+
+        .risk-filter-group input,
+        .risk-filter-group select {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 0 13px;
+            font-size: 14px;
+            color: #374151;
+            background: #ffffff;
+            outline: none;
+        }
+
+        .risk-filter-group input:focus,
+        .risk-filter-group select:focus {
+            border-color: #2563eb;
+        }
+
+        /* =====================================================
+           TABLE CARD
+        ===================================================== */
+
+        .risk-table-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .risk-table-title {
+            padding: 21px 22px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .risk-table-title h2 {
+            font-size: 17px;
+            color: #111827;
+            margin: 0;
+        }
+
+        .risk-table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        .risk-table thead {
+            background: #f8fafc;
+        }
+
+        .risk-table th {
+            text-align: left;
+            padding: 13px 14px;
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .risk-table td {
+            padding: 14px;
+            border-top: 1px solid #eef0f4;
+            font-size: 13px;
+            color: #374151;
+            white-space: nowrap;
+        }
+
+        .risk-table tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .risk-student-id {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* =====================================================
+           RISK BADGES
+        ===================================================== */
+
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .risk-badge.high {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .risk-badge.medium {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .risk-badge.low {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .risk-area-text {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        /* =====================================================
+           VIEW BUTTON
+        ===================================================== */
+
+        .risk-view-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .risk-view-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* =====================================================
+           NO RESULTS
+        ===================================================== */
+
+        .risk-no-results {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .risk-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .risk-filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .risk-main {
+                margin-left: 210px;
+                width: calc(100% - 210px);
+                padding: 20px;
+            }
+
+            .risk-topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .risk-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .risk-main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <!-- Brand -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+                <h2>EduGuard 360</h2>
+                <span>Academic Risk System</span>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+            <!-- Dashboard -->
+
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-item">
+
+                <span>▣</span>
+                Dashboard
+
+            </a>
+
+
+            <!-- Upload Data -->
+
+            <a href="#"
+               class="nav-item">
+
+                <span>↥</span>
+                Upload Data
+
+            </a>
+
+
+            <!-- Students -->
+
+            <a href="{{ url_for('students') }}"
+               class="nav-item">
+
+                <span>♙</span>
+                Students
+
+            </a>
+
+
+            <!-- Risk Analysis -->
+
+            <a href="{{ url_for('risk_analysis') }}"
+               class="nav-item active">
+
+                <span>◉</span>
+                Risk Analysis
+
+            </a>
+
+
+            <!-- Interventions -->
+
+            <a href="{{ url_for('interventions') }}"
+               class="nav-item">
+
+                <span>✚</span>
+                Interventions
+
+            </a>
+
+
+            <!-- Progress Monitoring -->
+
+            <a href="/progress-monitoring"
+               class="nav-item">
+
+                <span>↗</span>
+                Progress Monitoring
+
+            </a>
+
+        </nav>
+
+
+        <!-- Logout -->
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}"
+               class="nav-item logout">
+
+                <span>↪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="risk-main">
+
+        <!-- Header -->
+
+        <header class="risk-topbar">
+
+            <div class="risk-title">
+
+                <h1>Risk Analysis</h1>
+
+                <p>
+                    Analyze student academic risk levels,
+                    risk areas, and primary contributing factors.
+                </p>
+
+            </div>
+
+
+            <div class="risk-faculty">
+
+                <div class="risk-notification">
+                    🔔
+                </div>
+
+                <div class="risk-avatar">
+                    A
+                </div>
+
+                <div class="risk-faculty-text">
+
+                    <strong>Faculty</strong>
+
+                    <small>Administrator</small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <section class="risk-summary">
+
+            <!-- Low -->
+
+            <div class="risk-summary-card low">
+
+                <div class="risk-summary-label">
+                    Low Risk Students
+                </div>
+
+                <div class="risk-summary-value">
+                    {{ risk_counts["Low"] }}
+                </div>
+
+            </div>
+
+
+            <!-- Medium -->
+
+            <div class="risk-summary-card medium">
+
+                <div class="risk-summary-label">
+                    Medium Risk Students
+                </div>
+
+                <div class="risk-summary-value">
+                    {{ risk_counts["Medium"] }}
+                </div>
+
+            </div>
+
+
+            <!-- High -->
+
+            <div class="risk-summary-card high">
+
+                <div class="risk-summary-label">
+                    High Risk Students
+                </div>
+
+                <div class="risk-summary-value">
+                    {{ risk_counts["High"] }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FILTERS
+        ================================================== -->
+
+        <section class="risk-filter-card">
+
+            <div class="risk-filter-grid">
+
+                <!-- Search -->
+
+                <div class="risk-filter-group">
+
+                    <label for="searchInput">
+                        Search Student
+                    </label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by ID or name..."
+                    >
+
+                </div>
+
+
+                <!-- Risk Level -->
+
+                <div class="risk-filter-group">
+
+                    <label for="riskFilter">
+                        Risk Level
+                    </label>
+
+                    <select id="riskFilter">
+
+                        <option value="All">
+                            All Risk Levels
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Risk Area -->
+
+                <div class="risk-filter-group">
+
+                    <label for="areaFilter">
+                        Risk Area
+                    </label>
+
+                    <select id="areaFilter">
+
+                        <option value="All">
+                            All Risk Areas
+                        </option>
+
+                        <option value="Performance">
+                            Performance
+                        </option>
+
+                        <option value="Engagement">
+                            Engagement
+                        </option>
+
+                        <option value="Assignment">
+                            Assignment
+                        </option>
+
+                        <option value="Attendance">
+                            Attendance
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             STUDENT RISK TABLE
+        ================================================== -->
+
+        <section class="risk-table-card">
+
+            <div class="risk-table-title">
+
+                <h2>
+                    Student Risk Assessment
+                </h2>
+
+            </div>
+
+
+            <div class="risk-table-container">
+
+                <table class="risk-table"
+                       id="riskTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Department
+                            </th>
+
+                            <th>
+                                Semester
+                            </th>
+
+                            <th>
+                                Risk Level
+                            </th>
+
+                            <th>
+                                Prediction Confidence
+                            </th>
+
+                            <th>
+                                Risk Area
+                            </th>
+
+                            <th>
+                                Primary Factor
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for student in students_risk %}
+
+                        <tr
+                            data-student="{{ student.student_id | lower }}"
+                            data-name="{{ student.name | lower }}"
+                            data-risk="{{ student.risk_level }}"
+                            data-area="{{ student.primary_risk_area }}"
+                        >
+
+                            <!-- Student ID -->
+
+                            <td class="risk-student-id">
+
+                                {{ student.student_id }}
+
+                            </td>
+
+
+                            <!-- Name -->
+
+                            <td>
+
+                                {{ student.name }}
+
+                            </td>
+
+
+                            <!-- Department -->
+
+                            <td>
+
+                                {{ student.department }}
+
+                            </td>
+
+
+                            <!-- Semester -->
+
+                            <td>
+
+                                {{ student.semester }}
+
+                            </td>
+
+
+                            <!-- Risk Level -->
+
+                            <td>
+
+                                {% if student.risk_level == "High" %}
+
+                                    <span class="risk-badge high">
+                                        High
+                                    </span>
+
+                                {% elif student.risk_level == "Medium" %}
+
+                                    <span class="risk-badge medium">
+                                        Medium
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="risk-badge low">
+                                        Low
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Prediction Confidence -->
+
+                            <td>
+
+                                {{ "%.1f"|format(
+                                    student.risk_probability * 100
+                                ) }}%
+
+                            </td>
+
+
+                            <!-- Risk Area -->
+
+                            <td class="risk-area-text">
+
+                                {{ student.primary_risk_area }}
+
+                            </td>
+
+
+                            <!-- Primary Factor -->
+
+                            <td>
+
+                                {{ student.primary_factor }}
+
+                            </td>
+
+
+                            <!-- Action -->
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for(
+                                        'student_profile',
+                                        student_id=student.student_id
+                                    ) }}"
+                                    class="risk-view-btn"
+                                >
+                                    View
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- No Results -->
+
+                <div
+                    class="risk-no-results"
+                    id="noResults"
+                >
+                    No students match the selected filters.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     FILTER JAVASCRIPT
+====================================================== -->
+
+<script>
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const riskFilter =
+        document.getElementById("riskFilter");
+
+    const areaFilter =
+        document.getElementById("areaFilter");
+
+    const rows =
+        document.querySelectorAll(
+            "#riskTable tbody tr"
+        );
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    function filterStudents() {
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+        const selectedRisk =
+            riskFilter.value;
+
+        const selectedArea =
+            areaFilter.value;
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function(row) {
+
+            const studentId =
+                row.dataset.student;
+
+            const studentName =
+                row.dataset.name;
+
+            const studentRisk =
+                row.dataset.risk;
+
+            const studentArea =
+                row.dataset.area;
+
+
+            const matchesSearch =
+                studentId.includes(search) ||
+                studentName.includes(search);
+
+
+            const matchesRisk =
+                selectedRisk === "All" ||
+                studentRisk === selectedRisk;
+
+
+            const matchesArea =
+                selectedArea === "All" ||
+                studentArea === selectedArea;
+
+
+            if (
+                matchesSearch &&
+                matchesRisk &&
+                matchesArea
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        if (visibleCount === 0) {
+
+            noResults.style.display = "block";
+
+        } else {
+
+            noResults.style.display = "none";
+
+        }
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        filterStudents
+    );
+
+
+    riskFilter.addEventListener(
+        "change",
+        filterStudents
+    );
+
+
+    areaFilter.addEventListener(
+        "change",
+        filterStudents
+    );
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Add Attendance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================================
+           ATTENDANCE PAGE
+        ========================================= */
+
+        .form-container {
+            max-width: 850px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 30px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+
+        .form-description {
+            color: #6b7280;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: #f3f4f6;
+        }
+
+        .back-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .save-btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .success-message {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .back-btn,
+            .save-btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+                <h2>EduGuard 360</h2>
+                <span>Academic Risk System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard" class="nav-item">
+                <span>▣</span>
+                Dashboard
+            </a>
+
+            <a href="/upload-data" class="nav-item active">
+                <span>↥</span>
+                Upload Data
+            </a>
+
+            <a href="/students" class="nav-item">
+                <span>♙</span>
+                Students
+            </a>
+
+            <a href="/risk-analysis" class="nav-item">
+                <span>◉</span>
+                Risk Analysis
+            </a>
+
+            <a href="/interventions" class="nav-item">
+                <span>✚</span>
+                Interventions
+            </a>
+
+            <a href="/progress-monitoring" class="nav-item">
+                <span>↗</span>
+                Progress Monitoring
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout" class="nav-item logout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <h1>Add Attendance</h1>
+
+            <p>
+                Record new attendance information for a student.
+            </p>
+
+        </div>
+
+
+        <div class="form-container">
+
+            {% if success %}
+
+            <div class="success-message">
+                ✓ Attendance record added successfully.
+            </div>
+
+            {% endif %}
+
+
+            <div class="info-box">
+
+                <strong>Note:</strong>
+                Existing attendance records are preserved.
+                Adding a new record will not overwrite previous data.
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="form-title">
+                    Attendance Details
+                </div>
+
+                <div class="form-description">
+                    Enter the latest attendance information.
+                </div>
+
+
+                <form method="POST">
+
+                    <div class="form-grid">
+
+
+                        <!-- STUDENT -->
+
+                        <div class="form-group full-width">
+
+                            <label for="student_id">
+                                Student
+                            </label>
+
+                            <select
+                                id="student_id"
+                                name="student_id"
+                                required>
+
+                                <option value="">
+                                    Select Student
+                                </option>
+
+                                {% for student in students %}
+
+                                <option value="{{ student.student_id }}">
+
+                                    {{ student.student_id }}
+                                    - {{ student.name }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- DATE -->
+
+                        <div class="form-group">
+
+                            <label for="record_date">
+                                Record Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="record_date"
+                                name="record_date"
+                                required>
+
+                        </div>
+
+
+                        <!-- CLASSES HELD -->
+
+                        <div class="form-group">
+
+                            <label for="classes_held">
+                                Classes Held
+                            </label>
+
+                            <input
+                                type="number"
+                                id="classes_held"
+                                name="classes_held"
+                                min="1"
+                                required>
+
+                            <span class="form-hint">
+                                Number of classes conducted.
+                            </span>
+
+                        </div>
+
+
+                        <!-- CLASSES ATTENDED -->
+
+                        <div class="form-group">
+
+                            <label for="classes_attended">
+                                Classes Attended
+                            </label>
+
+                            <input
+                                type="number"
+                                id="classes_attended"
+                                name="classes_attended"
+                                min="0"
+                                required>
+
+                            <span class="form-hint">
+                                Number of classes attended.
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/upload-data"
+                            class="back-btn">
+
+                            ← Back to Upload Data
+
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+
+                            Save Attendance
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

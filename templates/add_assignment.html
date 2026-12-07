@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Add Assignment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .form-container {
+            max-width: 900px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 30px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+
+        .form-description {
+            color: #6b7280;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        .success-message {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: #f3f4f6;
+        }
+
+        .back-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .save-btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+                <h2>EduGuard 360</h2>
+                <span>Academic Risk System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard" class="nav-item">
+                <span>▣</span>
+                Dashboard
+            </a>
+
+            <a href="/upload-data" class="nav-item active">
+                <span>↥</span>
+                Upload Data
+            </a>
+
+            <a href="/students" class="nav-item">
+                <span>♙</span>
+                Students
+            </a>
+
+            <a href="/risk-analysis" class="nav-item">
+                <span>◉</span>
+                Risk Analysis
+            </a>
+
+            <a href="/interventions" class="nav-item">
+                <span>✚</span>
+                Interventions
+            </a>
+
+            <a href="/progress-monitoring" class="nav-item">
+                <span>↗</span>
+                Progress Monitoring
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout" class="nav-item logout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <h1>Add Assignment</h1>
+
+            <p>
+                Add assignment information and student scores.
+            </p>
+
+        </div>
+
+
+        <div class="form-container">
+
+            {% if success %}
+
+            <div class="success-message">
+                ✓ Assignment record added successfully.
+            </div>
+
+            {% endif %}
+
+
+            <div class="info-box">
+
+                <strong>Note:</strong>
+                Existing assignment records are preserved.
+                New records are added without replacing previous data.
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="form-title">
+                    Assignment Details
+                </div>
+
+                <div class="form-description">
+                    Enter the latest assignment information.
+                </div>
+
+
+                <form method="POST">
+
+                    <div class="form-grid">
+
+
+                        <!-- STUDENT -->
+
+                        <div class="form-group full-width">
+
+                            <label>
+                                Student
+                            </label>
+
+                            <select
+                                name="student_id"
+                                required>
+
+                                <option value="">
+                                    Select Student
+                                </option>
+
+                                {% for student in students %}
+
+                                <option value="{{ student.student_id }}">
+
+                                    {{ student.student_id }}
+                                    - {{ student.name }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SUBJECT -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Subject Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="subject_name"
+                                placeholder="Example: DBMS"
+                                required>
+
+                        </div>
+
+
+                        <!-- ASSIGNMENT NAME -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Assignment Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="assignment_name"
+                                placeholder="Example: Assignment 1"
+                                required>
+
+                        </div>
+
+
+                        <!-- ASSIGNED DATE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Assigned Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="assigned_date"
+                                required>
+
+                        </div>
+
+
+                        <!-- DUE DATE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Due Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="due_date"
+                                required>
+
+                        </div>
+
+
+                        <!-- SUBMISSION DATE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Submission Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="submission_date">
+
+                            <span class="form-hint">
+                                Leave empty if the assignment was not submitted.
+                            </span>
+
+                        </div>
+
+
+                        <!-- MAX SCORE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Maximum Score
+                            </label>
+
+                            <input
+                                type="number"
+                                name="max_score"
+                                min="0"
+                                step="0.01"
+                                placeholder="100"
+                                required>
+
+                        </div>
+
+
+                        <!-- SCORE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Student Score
+                            </label>
+
+                            <input
+                                type="number"
+                                name="score"
+                                min="0"
+                                step="0.01"
+                                placeholder="85"
+                                >
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Status
+                            </label>
+
+                            <select
+                                name="status"
+                                required>
+
+                                <option value="">
+                                    Select Status
+                                </option>
+
+                                <option value="Submitted">
+                                    Submitted
+                                </option>
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="Late">
+                                    Late
+                                </option>
+
+                                <option value="Not Submitted">
+                                    Not Submitted
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/upload-data"
+                            class="back-btn">
+
+                            ← Back to Upload Data
+
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+
+                            Save Assignment
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

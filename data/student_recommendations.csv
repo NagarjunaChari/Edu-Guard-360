@@ -1,0 +1,501 @@
+student_id,risk_level,primary_risk_area,primary_factor,factor_value,shap_value,support_priority,recommendation
+S0001,Low,Performance,mid1_average_percentage,75.61,0.225527,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0002,Low,Performance,mid1_average_percentage,91.73,0.186487,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0003,Low,Performance,mid1_average_percentage,90.28,0.187364,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0004,Low,Performance,mid1_average_percentage,74.99,0.214166,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0005,Medium,Performance,previous_semester_percentage,59.79,0.118828,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0006,Medium,Engagement,avg_resource_views,9.46,0.070024,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0007,High,Engagement,avg_time_spent_minutes,29.23,0.077552,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0008,Medium,Performance,mid1_average_percentage,59.01,0.22545,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0009,Medium,Performance,mid1_average_percentage,52.2,0.220602,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0010,Low,Assignment,assignment_average_score,77.52,-0.018346,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0011,Medium,Engagement,avg_time_spent_minutes,52.08,0.069203,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0012,High,Performance,mid1_average_percentage,48.6,0.282979,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0013,Medium,Engagement,avg_time_spent_minutes,70.23,-0.052736,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0014,Low,Attendance,attendance_percentage,73.29,-0.073019,Routine,Continue monitoring attendance and encourage consistent class participation.
+S0015,Medium,Performance,mid1_average_percentage,62.47,0.23736,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0016,Medium,Engagement,,,,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0017,Medium,Performance,mid1_average_percentage,68.3,0.201891,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0018,Medium,Engagement,avg_time_spent_minutes,57.85,0.052206,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0019,Low,Performance,mid1_average_percentage,77.62,0.193776,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0020,Medium,Attendance,attendance_percentage,68.57,0.054458,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0021,Medium,Engagement,avg_resource_views,10.08,0.064523,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0022,High,Engagement,avg_resource_views,5.54,0.088998,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0023,Medium,Performance,mid1_average_percentage,66.14,0.262373,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0024,Medium,Engagement,avg_resource_views,8.38,0.058032,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0025,Medium,Engagement,avg_resource_views,9.15,0.083771,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0026,Low,Performance,mid1_average_percentage,76.17,0.215998,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0027,Medium,Performance,mid1_average_percentage,63.68,0.266398,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0028,Low,Performance,mid1_average_percentage,72.63,0.221204,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0029,Medium,Performance,mid1_average_percentage,50.61,0.110136,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0030,Low,Performance,mid1_average_percentage,72.52,0.272355,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0031,Medium,Engagement,avg_resource_views,9.69,0.109198,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0032,Medium,Performance,mid1_average_percentage,62.38,0.231778,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0033,Medium,Performance,mid1_average_percentage,68.19,0.321557,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0034,Medium,Performance,mid1_average_percentage,61.34,0.240374,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0035,Medium,Performance,mid1_average_percentage,60.22,0.23081,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0036,Low,Performance,mid1_average_percentage,72.7,0.212278,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0037,Medium,Performance,mid1_average_percentage,64.94,0.293542,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0038,Medium,Performance,mid1_average_percentage,65.69,0.348922,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0039,Medium,Engagement,avg_resource_views,10.62,0.061136,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0040,High,Engagement,avg_resource_views,6.31,0.090532,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0041,Low,Performance,mid1_average_percentage,81.3,0.209782,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0042,High,Engagement,avg_resource_views,6.23,0.083124,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0043,High,Engagement,avg_resource_views,5.62,0.072221,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0044,Medium,Engagement,avg_resource_views,9.08,0.066816,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0045,High,Engagement,avg_time_spent_minutes,42.23,0.083648,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0046,Low,Performance,mid1_average_percentage,88.6,0.187738,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0047,Low,Performance,mid1_average_percentage,78.68,0.211786,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0048,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0049,Low,Performance,mid1_average_percentage,76.65,0.275217,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0050,High,Engagement,avg_resource_views,6.23,0.083235,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0051,Low,Performance,previous_semester_percentage,71.24,0.08857,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0052,Low,Performance,mid1_average_percentage,72.37,0.24174,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0053,Low,Performance,mid1_average_percentage,89.3,0.187602,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0054,Low,Performance,mid1_average_percentage,74.58,0.22049,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0055,Low,Performance,mid1_average_percentage,86.82,0.196958,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0056,Low,Performance,mid1_average_percentage,71.03,0.097728,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0057,Medium,Performance,mid1_average_percentage,65.34,0.234449,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0058,Medium,Engagement,avg_resource_views,8.23,0.065066,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0059,Low,Performance,mid1_average_percentage,73.87,0.24758,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0060,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0061,Low,Performance,mid1_average_percentage,78.35,0.23433,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0062,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0063,Low,Performance,mid1_average_percentage,71.21,0.174655,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0064,High,Engagement,avg_resource_views,6.08,0.080642,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0065,Low,Performance,mid1_average_percentage,72.37,0.25442,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0066,Low,Performance,mid1_average_percentage,72.41,0.265201,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0067,Medium,Performance,mid1_average_percentage,63.52,0.284414,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0068,Low,Performance,mid1_average_percentage,81.01,0.220973,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0069,High,Performance,mid1_average_percentage,41.14,0.275392,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0070,Medium,Performance,mid1_average_percentage,72.41,-0.08515,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0071,Low,Performance,mid1_average_percentage,75.98,0.217002,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0072,Low,Performance,mid1_average_percentage,79.75,0.214593,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0073,Medium,Performance,previous_semester_percentage,49.91,0.086919,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0074,Medium,Performance,mid1_average_percentage,69.5,0.139818,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0075,Low,Performance,mid1_average_percentage,78.54,0.26272,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0076,Low,Performance,mid1_average_percentage,81.8,0.192004,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0077,Medium,Performance,mid1_average_percentage,56.4,0.233804,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0078,Low,Performance,mid1_average_percentage,73.03,0.273577,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0079,Low,Performance,mid1_average_percentage,86.59,0.187584,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0080,Low,Performance,mid1_average_percentage,71.8,0.281734,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0081,High,Performance,mid1_average_percentage,47.1,0.368797,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0082,Low,Performance,mid1_average_percentage,76.9,0.235331,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0083,Medium,Engagement,avg_time_spent_minutes,51.85,0.050167,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0084,Low,Performance,mid1_average_percentage,76.3,0.298105,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0085,Low,Performance,mid1_average_percentage,89.49,0.18797,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0086,Medium,Engagement,avg_time_spent_minutes,50.92,0.047722,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0087,Low,Performance,mid1_average_percentage,76.77,0.227409,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0088,Medium,Performance,mid1_average_percentage,67.2,0.25111,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0089,Medium,Engagement,avg_resource_views,10.08,0.062885,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0090,High,Performance,mid1_average_percentage,34.49,0.276397,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0091,Low,Performance,mid1_average_percentage,88.71,0.189047,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0092,Medium,Performance,mid1_average_percentage,66.4,0.227816,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0093,Low,Engagement,avg_time_spent_minutes,74.85,0.081992,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0094,Medium,Engagement,avg_resource_views,9.62,0.065028,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0095,Low,Performance,mid1_average_percentage,88.38,0.187021,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0096,High,Engagement,avg_resource_views,5.0,0.08099,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0097,Low,Performance,mid1_average_percentage,71.0,0.162617,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0098,Medium,Performance,mid1_average_percentage,55.22,0.23441,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0099,Low,Performance,mid1_average_percentage,73.65,0.281794,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0100,Low,Performance,mid1_average_percentage,74.47,0.245575,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0101,Medium,Engagement,,,,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0102,Low,Performance,mid1_average_percentage,78.89,0.216084,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0103,Low,Performance,mid1_average_percentage,89.56,0.188494,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0104,Medium,Performance,mid1_average_percentage,66.81,0.225919,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0105,Low,Performance,mid1_average_percentage,79.08,0.187705,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0106,Medium,Performance,mid1_average_percentage,67.01,0.299635,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0107,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0108,Low,Performance,mid1_average_percentage,77.31,0.232783,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0109,High,Engagement,avg_resource_views,5.15,0.077949,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0110,Low,Engagement,avg_time_spent_minutes,81.0,0.054608,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0111,Medium,Performance,mid1_average_percentage,66.53,0.225082,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0112,High,Engagement,avg_time_spent_minutes,37.08,0.11655,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0113,Medium,Engagement,avg_time_spent_minutes,57.77,0.060043,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0114,Medium,Engagement,avg_resource_views,8.85,0.070281,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0115,Medium,Performance,mid1_average_percentage,65.69,0.302841,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0116,Low,Performance,mid1_average_percentage,72.43,0.293425,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0117,High,Engagement,avg_forum_activity,0.38,0.036951,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0118,Low,Performance,mid1_average_percentage,93.16,0.189071,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0119,Medium,Performance,mid1_average_percentage,66.91,0.226872,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0120,Medium,Performance,mid1_average_percentage,63.52,0.234529,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0121,Low,Performance,mid1_average_percentage,73.36,0.24311,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0122,Low,Performance,mid1_average_percentage,74.2,0.250789,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0123,Medium,Performance,mid1_average_percentage,67.88,0.266283,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0124,Medium,Engagement,avg_resource_views,8.77,0.059891,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0125,Low,Performance,mid1_average_percentage,91.78,0.188039,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0126,High,Engagement,avg_time_spent_minutes,42.46,0.096588,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0127,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0128,High,Performance,mid1_average_percentage,44.11,0.288457,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0129,Medium,Performance,mid1_average_percentage,52.29,0.230913,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0130,Low,Performance,mid1_average_percentage,89.52,0.186699,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0131,High,Engagement,avg_time_spent_minutes,37.62,0.114682,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0132,Low,Performance,mid1_average_percentage,89.99,0.18649,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0133,High,Engagement,avg_resource_views,5.08,0.075116,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0134,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0135,Medium,Performance,mid1_average_percentage,66.93,0.264775,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0136,Low,Performance,mid1_average_percentage,76.24,0.220758,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0137,Medium,Performance,,,,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0138,High,Engagement,avg_resource_views,6.69,0.072236,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0139,Medium,Performance,mid1_average_percentage,67.29,0.299107,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0140,Medium,Engagement,avg_time_spent_minutes,55.92,0.074085,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0141,Low,Performance,mid1_average_percentage,84.41,0.186897,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0142,Low,Performance,mid1_average_percentage,83.26,0.187961,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0143,High,Engagement,avg_time_spent_minutes,38.77,0.07091,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0144,High,Engagement,avg_resource_views,5.38,0.08099,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0145,Medium,Attendance,attendance_percentage,73.3,0.064581,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0146,Medium,Performance,mid1_average_percentage,63.96,0.334533,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0147,High,Engagement,avg_resource_views,6.31,0.08112,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0148,Medium,Engagement,avg_time_spent_minutes,57.15,0.065783,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0149,High,Engagement,avg_resource_views,6.46,0.082597,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0150,High,Engagement,avg_resource_views,6.54,0.079671,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0151,Medium,Performance,mid1_average_percentage,59.1,0.263872,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0152,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0153,Medium,Performance,mid1_average_percentage,60.43,0.225341,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0154,High,Engagement,avg_time_spent_minutes,39.54,0.080233,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0155,Medium,Performance,previous_semester_percentage,53.47,0.084992,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0156,Medium,Assignment,,,,Monitor,Monitor assignment completion and provide support for pending or difficult assignments.
+S0157,High,Engagement,avg_resource_views,8.69,0.030525,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0158,High,Engagement,avg_resource_views,5.69,0.079895,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0159,Low,Performance,mid1_average_percentage,88.96,0.187135,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0160,Low,Performance,mid1_average_percentage,74.88,0.219281,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0161,Medium,Performance,mid1_average_percentage,67.95,0.172184,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0162,Medium,Performance,mid1_average_percentage,64.14,0.265016,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0163,Medium,Engagement,avg_resource_views,8.08,0.062186,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0164,Low,Performance,mid1_average_percentage,78.65,0.206699,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0165,Medium,Assignment,assignment_average_score,76.75,0.036982,Monitor,Monitor assignment completion and provide support for pending or difficult assignments.
+S0166,Low,Performance,mid1_average_percentage,74.59,0.270396,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0167,High,Engagement,avg_resource_views,7.62,0.072233,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0168,Low,Performance,mid1_average_percentage,88.3,0.198591,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0169,Medium,Engagement,avg_resource_views,9.08,0.067437,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0170,Medium,Engagement,avg_login_count,2.77,0.020129,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0171,Medium,Performance,mid1_average_percentage,67.9,0.288378,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0172,High,Performance,previous_semester_percentage,45.78,0.196039,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0173,Low,Performance,mid1_average_percentage,74.08,0.271565,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0174,Low,Performance,mid1_average_percentage,76.55,0.214039,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0175,Medium,Performance,mid1_average_percentage,54.82,0.241921,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0176,High,Engagement,avg_resource_views,5.15,0.08071,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0177,Medium,Performance,mid1_average_percentage,67.73,0.28022,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0178,High,Engagement,avg_resource_views,3.62,0.07899,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0179,Medium,Engagement,avg_resource_views,9.08,0.065225,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0180,Medium,Engagement,avg_resource_views,9.92,0.067634,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0181,Low,Performance,mid1_average_percentage,79.4,0.210519,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0182,Low,Performance,mid1_average_percentage,83.77,0.20541,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0183,Medium,Performance,mid1_average_percentage,70.39,0.098403,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0184,Medium,Engagement,avg_resource_views,9.0,0.062215,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0185,Low,Performance,mid1_average_percentage,85.77,0.187584,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0186,Medium,Engagement,avg_time_spent_minutes,60.85,0.04458,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0187,Low,Performance,mid1_average_percentage,75.47,0.267031,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0188,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0189,Low,Performance,mid1_average_percentage,84.35,0.196539,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0190,High,Engagement,avg_resource_views,6.31,0.078714,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0191,Low,Performance,mid1_average_percentage,71.5,0.196115,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0192,Medium,Engagement,avg_resource_views,9.23,0.067694,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0193,Low,Performance,previous_semester_percentage,73.1,0.049727,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0194,Low,Performance,mid1_average_percentage,88.02,0.192762,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0195,Low,Performance,previous_semester_percentage,87.74,0.09872,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0196,Low,Performance,mid1_average_percentage,75.36,0.314262,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0197,Low,Performance,mid1_average_percentage,82.01,0.214788,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0198,Medium,Engagement,avg_resource_views,8.69,0.071399,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0199,Low,Performance,mid1_average_percentage,87.99,0.204689,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0200,Medium,Engagement,avg_time_spent_minutes,55.15,0.058397,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0201,Low,Performance,mid1_average_percentage,75.65,0.212583,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0202,Low,Performance,mid1_average_percentage,91.74,0.187191,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0203,High,Performance,mid1_average_percentage,48.27,0.288021,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0204,Low,Performance,mid1_average_percentage,87.18,0.186481,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0205,Low,Performance,mid1_average_percentage,71.12,0.173865,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0206,Medium,Performance,mid1_average_percentage,66.22,0.282423,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0207,Low,Performance,mid1_average_percentage,75.55,0.250083,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0208,Low,Performance,mid1_average_percentage,73.59,0.208402,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0209,Low,Performance,mid1_average_percentage,91.94,0.187104,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0210,Medium,Attendance,attendance_percentage,74.52,0.068538,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0211,High,Engagement,avg_resource_views,5.54,0.080164,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0212,Medium,Performance,mid1_average_percentage,55.88,0.239093,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0213,Low,Performance,mid1_average_percentage,80.44,0.210533,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0214,High,Engagement,avg_resource_views,7.08,0.077491,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0215,Medium,Performance,mid1_average_percentage,59.51,0.233577,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0216,Medium,Performance,mid1_average_percentage,52.23,0.238148,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0217,Medium,Performance,mid1_average_percentage,60.27,0.276816,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0218,Low,Performance,mid1_average_percentage,87.14,0.199706,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0219,Low,Performance,mid1_average_percentage,87.82,0.186924,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0220,Medium,Performance,mid1_average_percentage,66.07,0.282416,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0221,Medium,Engagement,avg_resource_views,8.54,0.062967,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0222,Medium,Engagement,avg_time_spent_minutes,53.38,0.057905,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0223,Medium,Engagement,avg_resource_views,9.31,0.076186,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0224,Low,Performance,mid1_average_percentage,86.34,0.187635,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0225,Medium,Engagement,avg_resource_views,9.23,0.072219,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0226,High,Performance,previous_semester_percentage,45.45,0.241202,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0227,Low,Performance,mid1_average_percentage,87.64,0.189021,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0228,High,Engagement,avg_resource_views,6.08,0.075851,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0229,High,Engagement,avg_resource_views,5.77,0.083359,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0230,Medium,Engagement,avg_resource_views,8.08,0.062975,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0231,Medium,Attendance,attendance_percentage,73.45,0.065251,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0232,Low,Performance,previous_semester_percentage,79.05,0.063667,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0233,Low,Engagement,avg_resource_views,12.15,0.085974,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0234,Medium,Performance,mid1_average_percentage,64.25,0.252351,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0235,High,Engagement,avg_login_count,1.77,0.042254,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0236,Low,Performance,mid1_average_percentage,78.49,0.243284,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0237,High,Engagement,avg_resource_views,5.92,0.083467,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0238,Medium,Performance,mid1_average_percentage,60.93,0.228867,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0239,Medium,Performance,mid1_average_percentage,71.14,-0.090857,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0240,Medium,Performance,previous_semester_percentage,65.89,0.070662,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0241,Low,Performance,mid1_average_percentage,73.89,0.318938,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0242,Low,Performance,mid1_average_percentage,78.96,0.205888,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0243,Medium,Performance,mid1_average_percentage,67.44,0.255154,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0244,Medium,Engagement,avg_resource_views,8.15,0.066207,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0245,Low,Performance,mid1_average_percentage,76.81,0.280051,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0246,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0247,Low,Performance,mid1_average_percentage,89.53,0.186764,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0248,High,Engagement,avg_resource_views,7.0,0.074173,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0249,Low,Engagement,avg_time_spent_minutes,85.46,0.052928,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0250,Medium,Performance,mid1_average_percentage,55.39,0.258395,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0251,High,Performance,previous_semester_percentage,41.62,0.209258,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0252,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0253,Low,Performance,mid1_average_percentage,75.02,0.2296,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0254,Low,Performance,mid1_average_percentage,72.24,0.213017,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0255,Low,Performance,mid1_average_percentage,83.95,0.18817,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0256,High,Performance,mid1_average_percentage,48.44,0.345696,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0257,High,Engagement,avg_time_spent_minutes,48.77,0.046283,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0258,Medium,Engagement,avg_resource_views,8.92,0.062164,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0259,Low,Performance,mid1_average_percentage,76.56,0.273261,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0260,Medium,Engagement,avg_resource_views,8.15,0.064478,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0261,Medium,Performance,mid1_average_percentage,60.93,0.247474,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0262,Low,Performance,mid1_average_percentage,77.76,0.212759,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0263,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0264,High,Engagement,avg_resource_views,6.77,0.073929,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0265,Medium,Performance,previous_semester_cgpa,6.08,0.138119,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0266,Low,Performance,mid1_average_percentage,80.18,0.188068,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0267,Medium,Performance,mid1_average_percentage,66.83,0.24378,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0268,Medium,Engagement,avg_resource_views,8.54,0.064754,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0269,Medium,Engagement,avg_time_spent_minutes,59.08,0.054457,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0270,Medium,Engagement,avg_resource_views,9.38,0.066067,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0271,Medium,Performance,mid1_average_percentage,54.1,0.268461,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0272,Low,Performance,previous_semester_cgpa,7.0,0.072961,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0273,Medium,Performance,mid1_average_percentage,63.37,0.408809,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0274,Low,Performance,mid1_average_percentage,82.16,0.197987,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0275,Low,Performance,mid1_average_percentage,84.63,0.187921,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0276,Low,Performance,mid1_average_percentage,88.52,0.189337,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0277,Medium,Performance,mid1_average_percentage,48.38,-0.098954,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0278,Medium,Engagement,avg_login_count,2.92,0.037009,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0279,Medium,Performance,mid1_average_percentage,66.0,0.261199,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0280,High,Performance,mid1_average_percentage,45.54,0.351922,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0281,Medium,Performance,mid1_average_percentage,61.51,0.234117,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0282,Low,Performance,mid1_average_percentage,71.1,0.157224,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0283,Medium,Performance,mid1_average_percentage,65.84,0.355935,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0284,Medium,Engagement,,,,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0285,Medium,Attendance,,,,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0286,Medium,Performance,mid1_average_percentage,53.1,0.263377,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0287,Medium,Performance,mid1_average_percentage,53.44,0.238755,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0288,High,Engagement,avg_resource_views,5.62,0.084476,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0289,Medium,Engagement,avg_resource_views,9.92,0.066855,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0290,Medium,Performance,mid1_average_percentage,68.58,0.333005,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0291,Medium,Performance,mid1_average_percentage,61.62,0.238873,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0292,Medium,Engagement,avg_time_spent_minutes,49.08,0.028353,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0293,Medium,Engagement,avg_resource_views,8.23,0.064245,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0294,Low,Performance,mid1_average_percentage,87.56,0.193804,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0295,Medium,Performance,mid1_average_percentage,56.43,0.243309,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0296,Low,Performance,mid1_average_percentage,89.83,0.186455,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0297,Low,Performance,mid1_average_percentage,74.51,0.222742,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0298,Low,Performance,mid1_average_percentage,81.22,0.227484,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0299,Low,Performance,mid1_average_percentage,86.66,0.186887,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0300,Medium,Assignment,assignment_average_score,73.99,0.026469,Monitor,Monitor assignment completion and provide support for pending or difficult assignments.
+S0301,Medium,Performance,mid1_average_percentage,69.01,0.285776,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0302,Low,Performance,mid1_average_percentage,88.89,0.186764,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0303,High,Engagement,avg_resource_views,5.69,0.083051,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0304,Low,Performance,mid1_average_percentage,93.02,0.187845,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0305,Low,Performance,mid1_average_percentage,73.31,0.28335,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0306,Low,Performance,previous_semester_percentage,73.06,0.056524,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0307,Medium,Engagement,avg_resource_views,9.62,0.06489,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0308,High,Engagement,avg_resource_views,6.54,0.084136,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0309,Low,Performance,mid1_average_percentage,82.48,0.205963,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0310,Medium,Performance,mid1_average_percentage,69.37,0.234105,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0311,Medium,Engagement,avg_resource_views,8.85,0.062437,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0312,High,Engagement,avg_resource_views,5.08,0.081056,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0313,High,Engagement,avg_time_spent_minutes,40.92,0.088876,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0314,Medium,Performance,mid1_average_percentage,52.81,0.227987,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0315,Low,Performance,mid1_average_percentage,79.84,0.227918,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0316,High,Engagement,avg_resource_views,7.38,0.071187,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0317,Medium,Engagement,avg_resource_views,10.38,0.066115,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0318,Low,Performance,mid1_average_percentage,74.15,0.276895,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0319,Medium,Performance,mid1_average_percentage,64.24,0.3144,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0320,Low,Performance,mid1_average_percentage,75.74,0.272977,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0321,Low,Performance,mid1_average_percentage,74.06,0.201182,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0322,Low,Performance,mid1_average_percentage,73.85,0.203841,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0323,High,Performance,mid1_average_percentage,44.82,0.372531,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0324,High,Engagement,avg_resource_views,7.69,0.071907,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0325,Low,Performance,mid1_average_percentage,81.84,0.213349,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0326,High,Engagement,avg_resource_views,5.46,0.080485,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0327,High,Engagement,avg_resource_views,5.15,0.081437,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0328,Medium,Performance,mid1_average_percentage,65.61,0.321015,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0329,Medium,Engagement,avg_time_spent_minutes,64.15,0.055286,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0330,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0331,Medium,Performance,mid1_average_percentage,68.44,0.227139,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0332,Medium,Performance,mid1_average_percentage,52.96,0.252848,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0333,Low,Performance,mid1_average_percentage,92.06,0.187082,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0334,Low,Performance,mid1_average_percentage,71.9,0.149676,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0335,Medium,Performance,previous_semester_percentage,62.84,0.129165,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0336,Medium,Performance,mid1_average_percentage,73.84,-0.151923,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0337,Low,Performance,mid1_average_percentage,85.28,0.196603,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0338,Medium,Engagement,avg_resource_views,10.69,0.103687,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0339,Low,Performance,mid1_average_percentage,93.93,0.186474,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0340,Medium,Engagement,avg_resource_views,8.85,0.063372,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0341,Low,Performance,mid1_average_percentage,81.12,0.246778,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0342,Low,Performance,mid1_average_percentage,86.58,0.187012,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0343,Medium,Performance,mid1_average_percentage,67.63,0.252197,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0344,High,Engagement,avg_resource_views,7.0,0.073587,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0345,Low,Performance,mid1_average_percentage,76.64,0.259207,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0346,Low,Performance,mid1_average_percentage,83.89,0.198472,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0347,Medium,Performance,mid1_average_percentage,64.23,0.386688,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0348,Medium,Engagement,avg_resource_views,8.0,0.062148,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0349,Medium,Engagement,avg_resource_views,8.31,0.067099,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0350,High,Engagement,avg_resource_views,3.85,0.083932,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0351,Medium,Engagement,avg_resource_views,9.54,0.065459,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0352,Medium,Performance,mid1_average_percentage,66.43,0.282717,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0353,Medium,Performance,mid1_average_percentage,62.54,0.28389,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0354,Medium,Performance,mid1_average_percentage,54.6,0.235311,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0355,Low,Performance,mid1_average_percentage,85.86,0.206604,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0356,High,Performance,mid1_average_percentage,45.95,0.266686,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0357,Medium,Performance,mid1_average_percentage,59.29,0.226321,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0358,Low,Performance,mid1_average_percentage,72.36,0.247717,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0359,Low,Performance,mid1_average_percentage,83.18,0.207896,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0360,Medium,Performance,mid1_average_percentage,55.65,0.24341,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0361,Medium,Engagement,avg_resource_views,8.92,0.066097,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0362,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0363,Low,Performance,mid1_average_percentage,83.93,0.193417,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0364,Medium,Attendance,attendance_percentage,71.43,0.060645,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0365,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0366,Medium,Performance,mid1_average_percentage,65.12,0.252252,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0367,Low,Performance,mid1_average_percentage,83.49,0.193786,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0368,High,Engagement,avg_resource_views,5.46,0.083026,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0369,Low,Performance,mid1_average_percentage,85.83,0.204617,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0370,High,Engagement,avg_resource_views,6.62,0.074939,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0371,Medium,Engagement,avg_resource_views,6.92,-0.044998,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0372,Medium,Performance,mid1_average_percentage,72.43,-0.1142,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0373,Low,Performance,mid1_average_percentage,84.68,0.184674,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0374,Low,Performance,mid1_average_percentage,83.72,0.191192,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0375,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0376,High,Engagement,avg_resource_views,7.15,0.070073,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0377,Medium,Performance,mid1_average_percentage,63.49,0.251235,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0378,Low,Performance,mid1_average_percentage,75.02,0.274899,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0379,Medium,Performance,mid1_average_percentage,58.0,0.257926,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0380,High,Engagement,avg_resource_views,6.31,0.079395,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0381,Medium,Engagement,avg_resource_views,9.77,0.075754,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0382,Medium,Performance,mid1_average_percentage,68.18,0.242701,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0383,High,Engagement,avg_resource_views,6.77,0.072753,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0384,High,Engagement,avg_time_spent_minutes,31.62,0.065809,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0385,Medium,Performance,mid1_average_percentage,52.77,0.262063,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0386,Low,Engagement,avg_resource_views,13.31,0.067144,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0387,Low,Performance,mid1_average_percentage,86.79,0.20588,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0388,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0389,Low,Performance,mid1_average_percentage,78.56,0.191317,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0390,Low,Performance,mid1_average_percentage,75.85,0.229897,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0391,Low,Performance,mid1_average_percentage,78.68,0.222797,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0392,Medium,Engagement,avg_resource_views,10.54,0.074629,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0393,High,Engagement,avg_resource_views,5.23,0.081455,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0394,High,Engagement,avg_resource_views,6.23,0.08395,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0395,Low,Performance,mid1_average_percentage,83.62,0.221163,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0396,Low,Performance,mid1_average_percentage,82.42,0.213141,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0397,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0398,High,Engagement,avg_resource_views,6.38,0.079489,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0399,High,Performance,mid1_average_percentage,36.56,0.273879,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0400,Low,Performance,mid1_average_percentage,71.69,0.173455,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0401,Medium,Performance,mid1_average_percentage,63.04,0.275177,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0402,Low,Performance,mid1_average_percentage,74.67,0.218325,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0403,High,Performance,previous_semester_cgpa,4.55,0.113772,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0404,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0405,Medium,Engagement,avg_time_spent_minutes,51.0,0.048623,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0406,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0407,High,Engagement,avg_time_spent_minutes,46.38,0.05423,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0408,Low,Attendance,attendance_percentage,74.8,-0.107916,Routine,Continue monitoring attendance and encourage consistent class participation.
+S0409,Medium,Engagement,avg_resource_views,9.31,0.091576,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0410,Medium,Performance,mid1_average_percentage,62.31,0.287546,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0411,Medium,Performance,mid1_average_percentage,56.08,0.246025,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0412,Low,Performance,mid1_average_percentage,91.73,0.186764,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0413,Low,Performance,mid1_average_percentage,85.82,0.186469,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0414,Low,Performance,mid1_average_percentage,85.28,0.187489,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0415,Medium,Engagement,avg_resource_views,8.92,0.063429,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0416,High,Engagement,avg_resource_views,7.92,0.055011,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0417,Medium,Performance,previous_semester_percentage,61.43,0.135143,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0418,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0419,Low,Performance,mid1_average_percentage,88.5,0.197726,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0420,Low,Performance,mid1_average_percentage,73.32,0.287262,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0421,Low,Assignment,,,,Routine,Continue monitoring assignment completion and maintain consistent submission habits.
+S0422,Medium,Engagement,avg_resource_views,6.69,0.013536,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0423,Medium,Engagement,avg_time_spent_minutes,53.0,0.06454,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0424,Low,Performance,mid1_average_percentage,83.66,0.187418,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0425,Medium,Performance,mid1_average_percentage,52.71,0.253502,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0426,Medium,Performance,mid1_average_percentage,65.74,0.417816,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0427,Low,Engagement,avg_time_spent_minutes,74.46,0.101556,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0428,Medium,Engagement,avg_resource_views,10.15,0.078653,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0429,High,Performance,mid1_average_percentage,48.61,0.251782,Immediate,"Immediate academic intervention recommended. Identify weak subjects or assessment areas, provide additional academic support, and monitor performance closely."
+S0430,Low,Performance,mid1_average_percentage,71.71,0.247595,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0431,Low,Performance,mid1_average_percentage,68.2,-0.213441,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0432,Low,Performance,mid1_average_percentage,78.02,0.205206,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0433,Low,Performance,mid1_average_percentage,81.7,0.207961,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0434,Low,Engagement,avg_resource_views,12.69,0.125446,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0435,Medium,Performance,mid1_average_percentage,57.23,0.243026,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0436,Medium,Engagement,avg_time_spent_minutes,59.0,0.063014,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0437,Low,Performance,mid1_average_percentage,83.84,0.188269,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0438,Low,Performance,mid1_average_percentage,82.87,0.192322,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0439,Medium,Performance,mid1_average_percentage,60.49,0.24379,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0440,Medium,Performance,mid1_average_percentage,66.2,0.229144,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0441,Medium,Assignment,,,,Monitor,Monitor assignment completion and provide support for pending or difficult assignments.
+S0442,Low,Performance,mid1_average_percentage,77.89,0.255266,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0443,High,Engagement,avg_resource_views,6.62,0.073901,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0444,Low,Engagement,avg_time_spent_minutes,88.0,0.055277,Routine,Maintain regular learning engagement and continued participation in academic activities.
+S0445,Medium,Performance,mid1_average_percentage,56.18,0.254895,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0446,Medium,Performance,mid1_average_percentage,56.55,0.228233,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0447,Medium,Engagement,avg_resource_views,9.85,0.069069,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0448,Medium,Attendance,attendance_percentage,74.96,0.083614,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0449,Low,Performance,mid1_average_percentage,83.69,0.221574,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0450,Low,Performance,mid1_average_percentage,85.27,0.210602,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0451,High,Engagement,avg_resource_views,5.15,0.079599,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0452,Low,Performance,mid1_average_percentage,80.13,0.227021,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0453,Medium,Engagement,avg_resource_views,8.23,0.063943,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0454,Low,Performance,mid1_average_percentage,73.68,0.264807,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0455,Medium,Performance,mid1_average_percentage,63.1,0.246097,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0456,Medium,Performance,mid1_average_percentage,65.58,0.267433,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0457,Medium,Engagement,avg_resource_views,8.77,0.061883,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0458,Low,Performance,mid1_average_percentage,85.08,0.19892,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0459,Low,Performance,mid1_average_percentage,86.85,0.187095,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0460,Low,Performance,mid1_average_percentage,87.24,0.198107,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0461,Low,Performance,mid1_average_percentage,84.52,0.210575,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0462,Medium,Engagement,avg_resource_views,8.08,0.058477,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0463,Low,Performance,mid1_average_percentage,90.61,0.186621,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0464,Medium,Engagement,avg_resource_views,8.69,0.062807,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0465,Low,Performance,mid1_average_percentage,87.41,0.186924,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0466,Medium,Performance,mid1_average_percentage,63.98,0.248733,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0467,Low,Performance,mid1_average_percentage,90.3,0.198375,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0468,Low,Performance,mid1_average_percentage,72.18,0.196302,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0469,Low,Performance,mid1_average_percentage,78.82,0.206175,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0470,Low,Performance,mid1_average_percentage,83.7,0.186463,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0471,Low,Performance,mid1_average_percentage,88.78,0.187191,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0472,Low,Performance,mid1_average_percentage,88.15,0.187043,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0473,Medium,Engagement,avg_resource_views,10.62,0.09642,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0474,Low,Performance,mid1_average_percentage,78.05,0.229123,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0475,Medium,Performance,mid1_average_percentage,58.27,0.230467,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0476,High,Engagement,avg_resource_views,4.77,0.079799,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0477,Medium,Engagement,avg_resource_views,10.62,0.066917,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0478,Low,Performance,mid1_average_percentage,82.83,0.191264,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0479,Medium,Attendance,attendance_percentage,74.56,0.067877,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0480,Low,Performance,mid1_average_percentage,86.4,0.186516,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0481,Low,Performance,mid1_average_percentage,73.27,0.211412,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0482,High,Engagement,avg_resource_views,6.15,0.082176,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0483,Medium,Engagement,avg_resource_views,9.08,0.060369,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0484,Medium,Assignment,assignment_average_score,80.06,0.015406,Monitor,Monitor assignment completion and provide support for pending or difficult assignments.
+S0485,Low,Performance,mid1_average_percentage,71.46,0.1608,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0486,High,Engagement,avg_resource_views,5.54,0.080809,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0487,Low,Performance,mid1_average_percentage,90.29,0.188939,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0488,High,Engagement,avg_resource_views,7.62,0.072995,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0489,Medium,Performance,mid1_average_percentage,54.46,0.223777,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0490,Low,Performance,mid1_average_percentage,70.98,0.16433,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0491,Low,Performance,mid1_average_percentage,84.34,0.19463,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0492,Medium,Performance,mid1_average_percentage,65.82,0.248079,Monitor,Provide targeted academic support and review areas where the student's performance can improve.
+S0493,Medium,Attendance,attendance_percentage,71.31,0.061955,Monitor,Monitor attendance closely and discuss possible attendance issues with the student.
+S0494,Medium,Engagement,avg_resource_views,8.92,0.065384,Monitor,Encourage more consistent learning engagement through regular LMS activity and faculty interaction.
+S0495,Low,Performance,mid1_average_percentage,89.47,0.185805,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0496,Low,Performance,mid1_average_percentage,78.77,0.207333,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0497,High,Engagement,avg_resource_views,5.54,0.081701,Immediate,"Immediate engagement support recommended. Encourage regular learning activity, resource usage, and faculty interaction."
+S0498,Low,Performance,mid1_average_percentage,89.01,0.187723,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0499,Low,Performance,mid1_average_percentage,92.89,0.19497,Routine,Continue monitoring academic performance and maintain current learning progress.
+S0500,Low,Performance,mid1_average_percentage,82.47,0.185081,Routine,Continue monitoring academic performance and maintain current learning progress.

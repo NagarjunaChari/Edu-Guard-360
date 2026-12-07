@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Student Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================================
+           STUDENT PROFILE
+           ========================================= */
+
+        .profile-header {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-student {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 12px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .profile-student h2 {
+            margin: 0 0 5px;
+            font-size: 22px;
+            color: #111827;
+        }
+
+        .profile-student p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            border: 1px solid #dbeafe;
+            background: white;
+            color: #2563eb;
+
+            padding: 9px 15px;
+            border-radius: 7px;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #eff6ff;
+        }
+
+
+        /* =========================================
+           PROFILE GRID
+           ========================================= */
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .profile-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .profile-card h3 {
+            margin: 0 0 18px;
+
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .profile-card-subtitle {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: -12px;
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================================
+           INFORMATION GRID
+           ========================================= */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .info-item {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .info-item label {
+            display: block;
+
+            font-size: 11px;
+            color: #6b7280;
+
+            margin-bottom: 5px;
+        }
+
+        .info-item strong {
+            font-size: 14px;
+            color: #111827;
+        }
+
+
+        /* =========================================
+           METRIC CARDS
+           ========================================= */
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .metric {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+
+        /* =========================================
+           RISK CARD
+           ========================================= */
+
+        .risk-card {
+            border-left: 4px solid #dc2626;
+        }
+
+        .risk-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .risk-level {
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .risk-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .risk-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+
+        /* =========================================
+           RECOMMENDATION
+           ========================================= */
+
+        .recommendation {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+            color: #1e40af;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           INTERVENTIONS
+           ========================================= */
+
+        .intervention-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .intervention-table th {
+            text-align: left;
+
+            padding: 12px;
+
+            background: #f8fafc;
+
+            font-size: 11px;
+            color: #6b7280;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .intervention-table td {
+            padding: 13px 12px;
+
+            font-size: 12px;
+            color: #374151;
+
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .status-badge {
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 15px;
+
+            background: #ecfdf5;
+            color: #059669;
+
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .no-interventions {
+            color: #6b7280;
+            font-size: 13px;
+            padding: 10px 0;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+
+        @media (max-width: 900px) {
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card.full-width {
+                grid-column: auto;
+            }
+
+            .metric-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .info-grid,
+            .risk-content {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =========================================
+         SIDEBAR
+         ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+
+                <h2>EduGuard 360</h2>
+
+                <span>
+                    Academic Risk System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <a href="/dashboard"
+               class="nav-item">
+
+                <span>▣</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/upload-data"
+               class="nav-item">
+
+                <span>↥</span>
+
+                Upload Data
+
+            </a>
+
+
+            <a href="/students"
+               class="nav-item active">
+
+                <span>♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="/risk-analysis"
+               class="nav-item">
+
+                <span>◉</span>
+
+                Risk Analysis
+
+            </a>
+
+
+            <a href="/interventions"
+               class="nav-item">
+
+                <span>✚</span>
+
+                Interventions
+
+            </a>
+
+
+            <a href="/progress-monitoring"
+               class="nav-item">
+
+                <span>↗</span>
+
+                Progress Monitoring
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout"
+               class="nav-item logout">
+
+                <span>↪</span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Student Profile
+                </h1>
+
+                <p>
+                    Detailed academic and risk information.
+                </p>
+
+            </div>
+
+
+            <div class="faculty-info">
+
+                <div class="notification">
+                    🔔
+                </div>
+
+                <div class="faculty-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>
+                        Faculty
+                    </strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             STUDENT HEADER
+             ========================================= -->
+
+        <section class="profile-header">
+
+
+            <div class="profile-student">
+
+
+                <div class="profile-avatar">
+
+                    {{ student.name[0] | upper }}
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        {{ student.name }}
+                    </h2>
+
+                    <p>
+                        {{ student.student_id }}
+                        •
+                        {{ student.department }}
+                        •
+                        Semester {{ student.semester }}
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <a href="/students"
+               class="back-btn">
+
+                ← Back to Students
+
+            </a>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             PROFILE GRID
+             ========================================= -->
+
+        <section class="profile-grid">
+
+
+            <!-- =====================================
+                 ACADEMIC INFORMATION
+                 ===================================== -->
+
+            <div class="profile-card">
+
+                <h3>
+                    Academic Information
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Previous semester academic performance
+                </p>
+
+
+                <div class="info-grid">
+
+
+                    <div class="info-item">
+
+                        <label>
+                            Student ID
+                        </label>
+
+                        <strong>
+                            {{ student.student_id }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <label>
+                            Department
+                        </label>
+
+                        <strong>
+                            {{ student.department }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <label>
+                            Semester
+                        </label>
+
+                        <strong>
+                            {{ student.semester }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <label>
+                            Previous Percentage
+                        </label>
+
+                        <strong>
+                            {{ student.previous_semester_percentage }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <label>
+                            Previous CGPA
+                        </label>
+
+                        <strong>
+                            {{ student.previous_semester_cgpa }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 ATTENDANCE
+                 ===================================== -->
+
+            <div class="profile-card">
+
+                <h3>
+                    Attendance
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Current attendance information
+                </p>
+
+
+                <div class="metric-grid">
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Attendance
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(attendance.attendance_percentage or 0) }}%
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Classes Held
+                        </div>
+
+                        <div class="metric-value">
+                            {{ attendance.classes_held or 0 }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Classes Attended
+                        </div>
+
+                        <div class="metric-value">
+                            {{ attendance.classes_attended or 0 }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 ASSIGNMENTS
+                 ===================================== -->
+
+            <div class="profile-card">
+
+                <h3>
+                    Assignments
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Assignment performance and submission
+                </p>
+
+
+                <div class="metric-grid">
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Assignments
+                        </div>
+
+                        <div class="metric-value">
+                            {{ assignments.assignments_given or 0 }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Average Score
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(assignments.average_score or 0) }}%
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Submission Rate
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(assignments.submission_rate or 0) }}%
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 ASSESSMENTS
+                 ===================================== -->
+
+            <div class="profile-card">
+
+                <h3>
+                    Assessments
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Current assessment performance
+                </p>
+
+
+                <div class="metric-grid">
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Assessments
+                        </div>
+
+                        <div class="metric-value">
+                            {{ assessments.assessment_count or 0 }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Assessment Percentage
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(assessments.assessment_percentage or 0) }}%
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 LMS ENGAGEMENT
+                 ===================================== -->
+
+            <div class="profile-card full-width">
+
+                <h3>
+                    LMS Engagement
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Average learning platform activity
+                </p>
+
+
+                <div class="metric-grid">
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Average Login Count
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(lms.avg_login_count or 0) }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Resource Views
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(lms.avg_resource_views or 0) }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Forum Activity
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(lms.avg_forum_activity or 0) }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Time Spent
+                        </div>
+
+                        <div class="metric-value">
+                            {{ "%.1f"|format(lms.avg_time_spent_minutes or 0) }}
+                            min
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 AI RISK ASSESSMENT
+                 ===================================== -->
+
+            <div class="profile-card risk-card full-width">
+
+                <h3>
+                    AI Risk Assessment
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Latest prediction generated by the Random Forest model
+                </p>
+
+
+                {% if prediction %}
+
+
+                <div class="risk-content">
+
+
+                    <div>
+
+                        <div class="risk-label">
+                            Risk Level
+                        </div>
+
+                        <span class="risk-level">
+                            {{ prediction.risk_level }}
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="risk-label">
+                            Prediction Confidence
+                        </div>
+
+                        <div class="risk-value">
+
+                            {{ "%.1f"|format(
+                                (prediction.risk_probability or 0) * 100
+                            ) }}%
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="risk-label">
+                            Primary Risk Area
+                        </div>
+
+                        <div class="risk-value">
+                            {{ prediction.primary_risk_area or "Not available" }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="risk-label">
+                            Primary Factor
+                        </div>
+
+                        <div class="risk-value">
+                            {{ primary_factor }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <br>
+
+
+                <div class="risk-label">
+                    Recommendation
+                </div>
+
+
+                <div class="recommendation">
+
+                    {{ prediction.recommendation or
+                       "No recommendation available." }}
+
+                </div>
+
+
+                {% else %}
+
+                <p class="no-interventions">
+                    No AI prediction is available for this student.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+    <!-- =====================================
+        RECORD INTERVENTION
+        ===================================== -->
+
+                <div class="profile-card full-width">
+
+                    <h3>
+                        Record Intervention
+                    </h3>
+
+                    <p class="profile-card-subtitle">
+                        Faculty reviews the student's risk factors and records the support provided.
+                    </p>
+
+                    <form
+                        action="{{ url_for('record_intervention') }}"
+                        method="POST"
+                        class="intervention-form"
+                    >
+
+                        <!-- Student ID -->
+
+                        <div class="info-grid">
+
+                            <div class="info-item">
+
+                                <label>
+                                    Student ID
+                                </label>
+
+                                <strong>
+                                    {{ student.student_id }}
+                                </strong>
+
+                                <input
+                                    type="hidden"
+                                    name="student_id"
+                                    value="{{ student.student_id }}"
+                                >
+
+                            </div>
+
+
+                            <!-- Risk Area -->
+
+                            <div class="info-item">
+
+                                <label>
+                                    Risk Area
+                                </label>
+
+                                <strong>
+                                    {{ prediction.primary_risk_area if prediction else "Not available" }}
+                                </strong>
+
+                                <input
+                                    type="hidden"
+                                    name="risk_area"
+                                    value="{{ prediction.primary_risk_area if prediction else 'Not available' }}"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <br>
+
+
+                        <!-- Form Fields -->
+
+                        <div class="info-grid">
+
+                            <!-- Intervention Type -->
+
+                            <div class="info-item">
+
+                                <label>
+                                    Intervention Type
+                                </label>
+
+                                <select
+                                    name="intervention_type"
+                                    required
+                                    style="
+                                        width:100%;
+                                        padding:10px;
+                                        border:1px solid #d1d5db;
+                                        border-radius:7px;
+                                        margin-top:5px;
+                                    "
+                                >
+
+                                    <option value="">
+                                        Select intervention
+                                    </option>
+
+                                    <option value="Academic Counseling">
+                                        Academic Counseling
+                                    </option>
+
+                                    <option value="Mentoring">
+                                        Mentoring
+                                    </option>
+
+                                    <option value="Attendance Counseling">
+                                        Attendance Counseling
+                                    </option>
+
+                                    <option value="Academic Support">
+                                        Academic Support
+                                    </option>
+
+                                    <option value="Assignment Support">
+                                        Assignment Support
+                                    </option>
+
+                                    <option value="LMS Engagement Support">
+                                        LMS Engagement Support
+                                    </option>
+
+                                    <option value="Parent/Guardian Meeting">
+                                        Parent/Guardian Meeting
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Intervention Date -->
+
+                            <div class="info-item">
+
+                                <label>
+                                    Intervention Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="intervention_date"
+                                    required
+                                    value="{{ current_date }}"
+                                    style="
+                                        width:100%;
+                                        padding:10px;
+                                        border:1px solid #d1d5db;
+                                        border-radius:7px;
+                                        margin-top:5px;
+                                        box-sizing:border-box;
+                                    "
+                                >
+
+                            </div>
+
+
+                            <!-- Faculty -->
+
+                            <div class="info-item">
+
+                                <label>
+                                    Faculty Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="faculty"
+                                    placeholder="Enter faculty name"
+                                    required
+                                    style="
+                                        width:100%;
+                                        padding:10px;
+                                        border:1px solid #d1d5db;
+                                        border-radius:7px;
+                                        margin-top:5px;
+                                        box-sizing:border-box;
+                                    "
+                                >
+
+                            </div>
+
+
+                            <!-- Status -->
+
+                            <div class="info-item">
+
+                                <label>
+                                    Status
+                                </label>
+
+                                <select
+                                    name="status"
+                                    required
+                                    style="
+                                        width:100%;
+                                        padding:10px;
+                                        border:1px solid #d1d5db;
+                                        border-radius:7px;
+                                        margin-top:5px;
+                                    "
+                                >
+
+                                    <option value="Planned">
+                                        Planned
+                                    </option>
+
+                                    <option value="In Progress">
+                                        In Progress
+                                    </option>
+
+                                    <option value="Completed">
+                                        Completed
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <br>
+
+
+                        <!-- Notes -->
+
+                        <div class="info-item">
+
+                            <label>
+                                Intervention Notes
+                            </label>
+
+                            <textarea
+                                name="notes"
+                                rows="4"
+                                placeholder="Describe the intervention provided..."
+                                required
+                                style="
+                                    width:100%;
+                                    padding:10px;
+                                    border:1px solid #d1d5db;
+                                    border-radius:7px;
+                                    margin-top:5px;
+                                    box-sizing:border-box;
+                                    resize:vertical;
+                                "
+                            ></textarea>
+
+                        </div>
+
+
+                        <br>
+
+
+                        <!-- Submit -->
+
+                        <button
+                            type="submit"
+                            style="
+                                padding:11px 20px;
+                                background:#2563eb;
+                                color:white;
+                                border:none;
+                                border-radius:7px;
+                                font-size:13px;
+                                font-weight:600;
+                                cursor:pointer;
+                            "
+                        >
+                            Record Intervention
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <!-- =====================================
+                 INTERVENTION HISTORY
+                 ===================================== -->
+
+            <div class="profile-card full-width">
+
+                <h3>
+                    Intervention History
+                </h3>
+
+                <p class="profile-card-subtitle">
+                    Faculty interventions recorded for this student
+                </p>
+
+
+                {% if interventions %}
+
+
+                <div class="table-container">
+
+                    <table class="intervention-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Risk Area
+                                </th>
+
+                                <th>
+                                    Intervention
+                                </th>
+
+                                <th>
+                                    Faculty
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Notes
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for intervention in interventions %}
+
+                            <tr>
+
+
+                                <td>
+                                    {{ intervention.intervention_date }}
+                                </td>
+
+
+                                <td>
+                                    {{ intervention.risk_area }}
+                                </td>
+
+
+                                <td>
+                                    {{ intervention.intervention_type }}
+                                </td>
+
+
+                                <td>
+                                    {{ intervention.faculty }}
+                                </td>
+
+
+                                <td>
+
+                                    <span class="status-badge">
+
+                                        {{ intervention.status }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+                                    {{ intervention.notes or "-" }}
+                                </td>
+
+
+                            </tr>
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                {% else %}
+
+                <div class="no-interventions">
+
+                    No interventions have been recorded for this student.
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+</body>
+
+</html>

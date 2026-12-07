@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGuard 360 - Upload Data</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================================
+           UPLOAD DATA PAGE
+        ========================================= */
+
+        .upload-intro {
+            margin-bottom: 28px;
+        }
+
+        .upload-intro h1 {
+            margin-bottom: 6px;
+        }
+
+        .upload-intro p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .periodic-info {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #2563eb;
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .periodic-info h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            color: #1f2937;
+        }
+
+        .periodic-info p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           DATA CARDS
+        ========================================= */
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .upload-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 25px;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+        }
+
+        .upload-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            border-color: #bfdbfe;
+        }
+
+
+        /* =========================================
+           CARD TOP
+        ========================================= */
+
+        .upload-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .upload-card h3 {
+            margin: 2px 0 7px;
+            font-size: 18px;
+            color: #1f2937;
+        }
+
+        .upload-card p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+
+        /* =========================================
+           CARD BUTTON
+        ========================================= */
+
+        .upload-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 22px;
+            width: fit-content;
+            padding: 10px 17px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .upload-action:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================================
+           SMALL CARD LABEL
+        ========================================= */
+
+        .upload-label {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                EG
+            </div>
+
+            <div>
+                <h2>EduGuard 360</h2>
+                <span>Academic Risk System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard" class="nav-item">
+
+                <span>▣</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/upload-data"
+               class="nav-item active">
+
+                <span>↥</span>
+
+                Upload Data
+
+            </a>
+
+
+            <a href="/students" class="nav-item">
+
+                <span>♙</span>
+
+                Students
+
+            </a>
+
+
+            <a href="/risk-analysis" class="nav-item">
+
+                <span>◉</span>
+
+                Risk Analysis
+
+            </a>
+
+
+            <a href="/interventions" class="nav-item">
+
+                <span>✚</span>
+
+                Interventions
+
+            </a>
+
+
+            <a href="/progress-monitoring" class="nav-item">
+
+                <span>↗</span>
+
+                Progress Monitoring
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout"
+               class="nav-item logout">
+
+                <span>↪</span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="upload-intro">
+
+            <h1>Upload Data</h1>
+
+            <p>
+                Add new student academic and engagement
+                data to the system.
+            </p>
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="periodic-info">
+
+            <h3>
+                Periodic Student Data
+            </h3>
+
+            <p>
+                Select the type of data you want to add.
+                Existing records will be preserved.
+            </p>
+
+        </div>
+
+
+        <!-- =========================================
+             DATA CARDS
+        ========================================= -->
+
+        <div class="upload-grid">
+
+
+            <!-- ATTENDANCE -->
+
+            <div class="upload-card">
+
+                <div>
+
+                    <div class="upload-card-top">
+
+                        <div class="upload-icon">
+                            📅
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Attendance
+                            </h3>
+
+                            <p>
+                                Record new attendance information
+                                for students and track attendance
+                                over time.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="upload-label">
+                        Academic Data
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/upload-data/attendance"
+                    class="upload-action">
+
+                    Add Attendance
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- ASSIGNMENTS -->
+
+            <div class="upload-card">
+
+                <div>
+
+                    <div class="upload-card-top">
+
+                        <div class="upload-icon">
+                            📝
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Assignments
+                            </h3>
+
+                            <p>
+                                Add assignment details,
+                                submission information,
+                                and student scores.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="upload-label">
+                        Academic Data
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/upload-data/assignments"
+                    class="upload-action">
+
+                    Add Assignment
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- ASSESSMENTS -->
+
+            <div class="upload-card">
+
+                <div>
+
+                    <div class="upload-card-top">
+
+                        <div class="upload-icon">
+                            📊
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Assessments
+                            </h3>
+
+                            <p>
+                                Record Mid 1 or Mid 2
+                                assessment marks for
+                                each student.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="upload-label">
+                        Academic Data
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/upload-data/assessments"
+                    class="upload-action">
+
+                    Add Assessment
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- LMS -->
+
+            <div class="upload-card">
+
+                <div>
+
+                    <div class="upload-card-top">
+
+                        <div class="upload-icon">
+                            💻
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                LMS Activity
+                            </h3>
+
+                            <p>
+                                Record student LMS engagement
+                                including logins, resource views,
+                                forum activity, and time spent.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="upload-label">
+                        Engagement Data
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/upload-data/lms"
+                    class="upload-action">
+
+                    Add LMS Activity
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
